@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Cpp2IL.Core">
+      <HintPath>E:\SPT-AK\Client.1.3.5.1.489821\BepInEx\core\Cpp2IL.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LibCpp2IL">
+      <HintPath>E:\SPT-AK\Client.1.3.5.1.489821\BepInEx\core\LibCpp2IL.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AssetRipper.Primitives">
+      <HintPath>E:\SPT-AK\Client.1.3.5.1.489821\BepInEx\core\AssetRipper.Primitives.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

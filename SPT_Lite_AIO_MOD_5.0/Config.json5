@@ -1,0 +1,64 @@
+{
+	"Items":
+	{
+		"Enable": true,						// Enable/disable item settings / 物品设置开关
+		"RemoveKeysUsageNumber": true,		// Remove the key usage limit / 移除钥匙使用次数限制
+		"AvoidSingleKeys": true,			// Single-use keys are still used only once / 一次性钥匙只使用一次
+		"StackMaxSize": 150,				// How much to increase ammo stack size per cell / 每格子弹堆叠上限增加多少
+
+		"HideoutConstMult": -1,				// Hideout construction time multiplier. Lower is faster. -1 means instant / 藏身处建造时间倍率，越小越快，-1 为瞬间完成
+		"HideoutProdMult": -1,				// Production time multiplier. Lower is faster / 生产时间倍率，越小越快
+		"BitcoinSellOnRagfair": true,		// Allow selling Bitcoin on the flea market / 允许在跳蚤市场出售比特币
+		"CMSResource": 10,					// Number of CMS uses / CMS 使用次数（耐久）
+		"TraderPurchasesFoundInRaid": true,	// All trader goods are "found in raid" / 所有商人的商品都带“战局中发现”标记
+		"ExaminedByDefault": true,			// Mark all items as examined (ExaminedByDefault: false -> true) / 所有物品默认识别
+
+		"OpArmorRepair": true,				// Repair does not wear down armor / 维修不损耗护甲耐久上限
+		"OpGunRepair": true					// Repair does not wear down weapons / 维修不损耗武器耐久上限
+	},
+
+	"Weapons":
+	{
+		"Enable": true,						// Enable/disable / 开关
+		"WeaponHeatOff": true,				// Disable weapon overheating / 武器不发热
+		"LoadUnloadModifier": -30			// A negative number reduces magazine load time / 弹匣装填时间修正，负数减少时间
+	},
+
+	"Player":
+	{
+		"Enable": true,
+		"UnlimitedStamina": true,			// Unlimited stamina / 无限耐力
+		"SkillProgMult": 10,				// Skill XP multiplier relative to vanilla (1 = vanilla, 10 = 10x) / 技能经验倍率（相对原版，1 = 原版，10 = 10 倍）
+		"WeaponSkillMult": 5,				// Weapon skill multiplier relative to vanilla (1 = vanilla, 5 = 5x) / 武器熟练度升级倍率（相对原版）
+		"Skills":
+		{
+			"SkillFatigueReset": 200,		// How long fatigue lasts (seconds); keep > 0 on SPT 5.0 / 疲劳持续时间（秒），5.0 不建议填 0
+			"SkillFreshPoints": 10,			// First N points of a session use SkillFreshEffectiveness / 本次会话前 N 点使用 SkillFreshEffectiveness
+			"SkillFreshEffectiveness": 1,	// Fresh-point effectiveness. Keep 1: values > 1 also boost AI bot skills and cause fake level-up popups / 精力点数效率，建议保持 1（>1 会让 AI 出生时升级并弹假提示）
+			"SkillFatiguePerPoint": 0,		// Fatigue per point (exponential decay base after the fatigue threshold); 0 = no fatigue / 每点积累的疲劳值，0 = 不疲劳
+			"SkillMinEffect": 1,			// Effectiveness floor after the fatigue threshold; 1 = no extra multiplier / 疲劳后的最低效率，1 = 不额外叠加倍率
+			"SkillPointsBeforeFatigue": 100	// Points at 1x effectiveness after the fresh points / 精力点数之后、疲劳前的 1 倍效率点数
+		}
+	},
+
+	"Raids":
+	{
+		"Enable": true,
+		"ExtendedExtracts": true,			// Extract from any side / 可从任意一侧撤离
+		"ChanceExtracts": true,				// Chance-based extracts are always available / 概率撤离点始终可用
+		"FreeCoop": true,					// Allow co-op extracts to be used solo / 允许单人使用合作撤离点
+		"CarExtractTime": 10,				// Car extract waiting time in seconds / 乘车撤离等待时间，10 秒
+		"containerRandomisation": false		// Enable/disable random containers on the location / 开启/关闭地图随机物资箱
+	},
+
+	"Ragfair":
+	{
+		"Enable": true,
+		"DisableBSGList": true,				// Disable the BSG blacklist / 禁用 BSG 黑名单
+		"Sell_chance": 100,					// Chance to sell on the flea market / 跳蚤市场售出概率
+		"Sell_overprice": 100,				// Chance to sell at a high price / 高价售出的概率
+		"Sell_underprice": 100,				// Chance to sell at a low price / 低价售出的概率
+		"Tradeoffer_max": 1,				// Maximum listing time in hours / 上架最大时间（小时）
+		"Tradeoffer_min": 0					// Minimum listing time in hours / 上架最小时间（小时）
+	}
+}

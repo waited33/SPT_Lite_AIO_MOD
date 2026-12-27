@@ -1,0 +1,1855 @@
+DetermineUnityVersion: Have game data path E:\SPT-AK\Client.1.3.5.1.489821\EscapeFromTarkov_Data, trying to pull version from globalgamemanagers or data.unity3d
+DetermineUnityVersion: globalgamemanagers exists, pulling version from it
+Unity 6000.5.7f1
+
+==== EFT.Skill::get_SkillManager
+  1 Return this.<SkillManager>k__BackingField (EFT.SkillManager)
+  --- native ---
+  mov rax,[rcx+68h]
+  ret
+
+==== EFT.Skill::get_LevelExp
+  6 Call BaseSkill.ClampCurrent, v6 @ xmm0_v1 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  12 Call BaseSkill.GetLevelForValue, v12 @ rax_v2 (System.Int32), this @ rcx (EFT.Skill), v6 @ xmm0_v1 (System.Single)
+  23 CheckGreaterOrEqual v27 @ TEMP_v1 (System.Boolean), v12 @ rax_v2 (System.Int32), 9
+  24 ConditionalJump @b5, v27 @ TEMP_v1 (System.Boolean)
+  25 Add v28 @ rax_v4, v12 @ rax_v2 (System.Int32), 1
+  26 Multiply v29 @ TEMP_v2, v28 @ rax_v4, 4
+  27 Add v30 @ rax_v5, v28 @ rax_v4, v29 @ TEMP_v2
+  28 Add returnVal1 @ rax_v6 (System.Int32), v30 @ rax_v5, v30 @ rax_v5
+  32 Return returnVal1 @ rax_v6 (System.Int32)
+  37 Return 100
+  --- native ---
+  push rbx
+  sub rsp,20h
+  movss xmm1,dword ptr [rcx+28h]
+  xor r8d,r8d
+  mov rbx,rcx
+  call 00000001809131D0h
+  mov r8,[rbx]
+  movaps xmm1,xmm0
+  mov rcx,rbx
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  cmp eax,9
+  jge short 0000000180927701h
+  inc eax
+  lea eax,[rax+rax*4]
+  add eax,eax
+  add rsp,20h
+  pop rbx
+  ret
+  mov eax,64h
+  add rsp,20h
+  pop rbx
+  ret
+
+==== EFT.Skill::get_IsEliteLevel
+  6 Call BaseSkill.ClampCurrent, v6 @ xmm0_v1 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  12 Call BaseSkill.GetLevelForValue, v12 @ rax_v2 (System.Int32), this @ rcx (EFT.Skill), v6 @ xmm0_v1 (System.Single)
+  14 Subtract v18 @ TEMP1_v1, v12 @ rax_v2 (System.Int32), 50
+  15 Xor v19 @ TEMP2_v1 (System.Int32), v12 @ rax_v2 (System.Int32), 50
+  16 Xor v20 @ TEMP3_v1 (System.Int32), v12 @ rax_v2 (System.Int32), v18 @ TEMP1_v1
+  17 And v21 @ TEMP4_v1 (System.Int32), v19 @ TEMP2_v1 (System.Int32), v20 @ TEMP3_v1 (System.Int32)
+  18 CheckLess v22 @ OF_v1 (System.Boolean), v21 @ TEMP4_v1 (System.Int32), 0
+  19 CheckLess v23 @ SF_v1 (System.Boolean), v18 @ TEMP1_v1, 0
+  20 CheckEqual v24 @ ZF_v1 (System.Boolean), v18 @ TEMP1_v1, 0
+  23 CheckEqual v27 @ TEMP_v1 (System.Boolean), v23 @ SF_v1 (System.Boolean), v22 @ OF_v1 (System.Boolean)
+  24 Not v28 @ rax_v3 (System.Boolean), v24 @ ZF_v1 (System.Boolean)
+  25 And returnVal1 @ rax_v4 (System.Boolean), v28 @ rax_v3 (System.Boolean), v27 @ TEMP_v1 (System.Boolean)
+  29 Return returnVal1 @ rax_v4 (System.Boolean)
+  --- native ---
+  push rbx
+  sub rsp,20h
+  movss xmm1,dword ptr [rcx+28h]
+  xor r8d,r8d
+  mov rbx,rcx
+  call 00000001809131D0h
+  mov r8,[rbx]
+  movaps xmm1,xmm0
+  mov rcx,rbx
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  cmp eax,32h
+  setg al
+  add rsp,20h
+  pop rbx
+  ret
+
+==== EFT.Skill::get_IsInRaid
+  12 Jump @b22
+  -1 Move v43 @ rax_v4 (Il2CppClass<Comfort.Common.Singleton`1<EFT.AbstractGame>>), typeof(Il2CppClass<Comfort.Common.Singleton`1<EFT.AbstractGame>>)
+  31 Jump @b7
+  34 Move v45 @ rax_v5, [v43 @ rax_v4 (Il2CppClass<Comfort.Common.Singleton`1<EFT.AbstractGame>>)+A8]
+  35 Move v46 @ rcx_v3, [v45 @ rax_v5+10]
+  36 Move v47 @ rax_v6, [v46 @ rcx_v3+A0]
+  49 CheckGreater v60 @ TEMP_v5 (System.Boolean), [v47 @ rax_v6], 0
+  50 ConditionalJump @b9, v60 @ TEMP_v5 (System.Boolean)
+  53 Return 0
+  -1 Move v138 @ rax_v9 (Il2CppClass<Comfort.Common.Singleton`1<EFT.AbstractGame>>), typeof(Il2CppClass<Comfort.Common.Singleton`1<EFT.AbstractGame>>)
+  66 Jump @b11
+  69 Move v140 @ rax_v10, [v138 @ rax_v9 (Il2CppClass<Comfort.Common.Singleton`1<EFT.AbstractGame>>)+A8]
+  70 Move v92 @ rcx_v5, [v140 @ rax_v10+10]
+  71 Move v141 @ rax_v11, [v92 @ rcx_v5+A0]
+  72 Move v80 @ rbx_v1, [v141 @ rax_v11]
+  80 CheckEqual v107 @ ZF_v5 (System.Boolean), [v141 @ rax_v11], 0
+  83 ConditionalJump @b20, v107 @ ZF_v5 (System.Boolean)
+  95 Jump @b23
+  151 Newobj returnVal2 @ rax_v12 (System.NullReferenceException), typeof(System.NullReferenceException)
+  152 Return returnVal2 @ rax_v12 (System.NullReferenceException)
+  105 Call 180661B80, v159 @ rax_v14, [v141 @ rax_v11], typeof(EFT.INetworkGame), v14 @ r8, v15 @ r9, v16 @ xmm0, v17 @ xmm1, v18 @ xmm2, v19 @ xmm3
+  113 CheckEqual v105 @ ZF_v7 (System.Boolean), v159 @ rax_v14, 0
+  116 ConditionalJump @b18, v105 @ ZF_v7 (System.Boolean)
+  120 Return 1
+  133 CheckNotEqual v95 @ TEMP_v9 (System.Boolean), [v80 @ rbx_v1], typeof(EFT.LocalGame)
+  -1 Move v91 @ rcx_v9, 0
+  134 ConditionalJump @b24, v95 @ TEMP_v9 (System.Boolean)
+  -1 Move v91 @ rcx_v9, [v141 @ rax_v11]
+  145 CheckEqual v106 @ ZF_v9 (System.Boolean), v91 @ rcx_v9, 0
+  148 Not returnVal4 @ rax_v16 (System.Boolean), v106 @ ZF_v9 (System.Boolean)
+  150 Return returnVal4 @ rax_v16 (System.Boolean)
+  --- native ---
+  sub rsp,28h
+  cmp byte ptr [1875E2CD2h],0
+  jne short 0000000180927786h
+  lea rcx,[18731ECB0h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  lea rcx,[1872CDFB8h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD2h],1
+  mov rax,[1872CDFB8h]
+  mov rax,[rax+20h]
+  test byte ptr [rax+135h],1
+  jne short 00000001809277A2h
+  mov rcx,rax
+  call 00000001805F1600h
+  mov rax,[rax+0A8h]
+  mov rcx,[rax+10h]
+  mov rax,[rcx+0A0h]
+  cmp qword ptr [rax],0
+  ja short 00000001809277C1h
+  xor al,al
+  add rsp,28h
+  ret
+  mov rax,[18731ECB0h]
+  mov [rsp+20h],rbx
+  mov rax,[rax+20h]
+  test byte ptr [rax+135h],1
+  jne short 00000001809277E2h
+  mov rcx,rax
+  call 00000001805F1600h
+  mov rax,[rax+0A8h]
+  mov rcx,[rax+10h]
+  mov rax,[rcx+0A0h]
+  mov rbx,[rax]
+  test rbx,rbx
+  je short 000000018092786Eh
+  cmp byte ptr [1875ED354h],0
+  jne short 000000018092782Eh
+  lea rcx,[18728C688h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  lea rcx,[18728C770h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875ED354h],1
+  mov rdx,[18728C688h]
+  mov rcx,rbx
+  call 0000000180661B80h
+  test rax,rax
+  je short 000000018092784Eh
+  mov rbx,[rsp+20h]
+  mov al,1
+  add rsp,28h
+  ret
+  mov rax,[18728C770h]
+  xor ecx,ecx
+  cmp [rbx],rax
+  cmove rcx,rbx
+  mov rbx,[rsp+20h]
+  test rcx,rcx
+  setne al
+  add rsp,28h
+  ret
+  call 00000001805D3CB0h
+
+==== EFT.Skill::get_BaseProgress
+  15 Jump @b18
+  22 Call Skill.get_IsInRaid, v34 @ rax_v2 (System.Boolean), this @ rcx (EFT.Skill)
+  31 Not v43 @ ZF_v2 (System.Boolean), v34 @ rax_v2 (System.Boolean)
+  34 ConditionalJump @b11, v43 @ ZF_v2 (System.Boolean)
+  39 Call BaseSkill.get_LevelProgress, v51 @ rax_v13 (System.Single), this @ rcx (EFT.Skill)
+  43 Call Skill.get_ProgressEarned, v55 @ xmm0_v9 (System.Single), this @ rcx (EFT.Skill)
+  48 Call BaseSkill.ClampCurrent, v63 @ xmm0_v10 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  81 Call Skill.get_ProgressEarned, v58 @ xmm0_v5 (System.Single), this @ rcx (EFT.Skill)
+  83 Subtract v65 @ xmm6_v4 (System.Single), this.<Current>k__BackingField (System.Single), v58 @ xmm0_v5 (System.Single)
+  86 Call BaseSkill.ClampCurrent, v68 @ xmm0_v6 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  54 Call BaseSkill.GetLevelForValue, v74 @ rax_v15 (System.Int32), this @ rcx (EFT.Skill), v63 @ xmm0_v10 (System.Single)
+  65 CheckGreaterOrEqual v85 @ TEMP_v14 (System.Boolean), v74 @ rax_v15 (System.Int32), 9
+  66 ConditionalJump @b10, v85 @ TEMP_v14 (System.Boolean)
+  89 Divide v88 @ xmm6_v5 (System.Single), v65 @ xmm6_v4 (System.Single), 100f
+  93 Call BaseSkill.GetLevelForValue, v92 @ rax_v11 (System.Int32), this @ rcx (EFT.Skill), v68 @ xmm0_v6 (System.Single)
+  96 Subtract v107 @ xmm6_v1 (System.Single), v88 @ xmm6_v5 (System.Single), v92 @ rax_v11 (System.Int32)
+  -1 Nop
+  67 Add v96 @ rax_v17, v74 @ rax_v15 (System.Int32), 1
+  68 Multiply v97 @ TEMP_v16, v96 @ rax_v17, 4
+  69 Add v98 @ rcx_v13, v96 @ rax_v17, v97 @ TEMP_v16
+  70 Add v115 @ rcx_v11, v98 @ rcx_v13, v98 @ rcx_v13
+  71 Jump @b19
+  -1 Move v115 @ rcx_v11, 100
+  97 Move v128 @ rcx_v5 (Il2CppClass<System.Math>), typeof(System.Math)
+  109 CheckNotEqual v140 @ TEMP_v3 (System.Boolean), [v128 @ rcx_v5 (Il2CppClass<System.Math>)+E4], 0
+  110 ConditionalJump @b15, v140 @ TEMP_v3 (System.Boolean)
+  75 Divide v142 @ xmm7_v3 (System.Single), v55 @ xmm0_v9 (System.Single), v115 @ rcx_v11
+  76 Subtract v107 @ xmm6_v1 (System.Single), v22 @ xmm0, v142 @ xmm7_v3 (System.Single)
+  -1 Nop
+  78 Jump @b21
+  111 CallVoid RuntimeHelpers.RunClassConstructor, typeof(System.Math)
+  125 CheckGreater v158 @ TEMP_v5 (System.Boolean), v107 @ xmm6_v1 (System.Single), 0
+  126 ConditionalJump @b17, v158 @ TEMP_v5 (System.Boolean)
+  132 And v164 @ rax_v8, v107 @ xmm6_v1 (System.Single), -2147483649
+  145 CheckLessOrEqual v177 @ TEMP_v13 (System.Boolean), v164 @ rax_v8, 2139095040
+  -1 Move returnVal1 @ xmm0_v3 (System.Single), 0
+  146 ConditionalJump @b20, v177 @ TEMP_v13 (System.Boolean)
+  -1 Move returnVal1 @ xmm0_v3 (System.Single), v107 @ xmm6_v1 (System.Single)
+  150 Return returnVal1 @ xmm0_v3 (System.Single)
+  --- native ---
+  sub rsp,48h
+  cmp byte ptr [1875E2CD3h],0
+  movaps [rsp+30h],xmm6
+  mov [rsp+40h],rbx
+  mov rbx,rcx
+  jne short 00000001809278B2h
+  lea rcx,[1872F6F28h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD3h],1
+  xor edx,edx
+  mov rcx,rbx
+  call 0000000180927750h
+  mov rcx,rbx
+  test al,al
+  je short 000000018092793Dh
+  movaps [rsp+20h],xmm7
+  mov rdx,[rbx]
+  mov rax,[rdx+1C8h]
+  mov rdx,[rdx+1D0h]
+  call rax
+  xor edx,edx
+  mov rcx,rbx
+  movaps xmm6,xmm0
+  call 0000000180927AA0h
+  movss xmm1,dword ptr [rbx+28h]
+  xor r8d,r8d
+  mov rcx,rbx
+  movaps xmm7,xmm0
+  call 00000001809131D0h
+  mov r8,[rbx]
+  movaps xmm1,xmm0
+  mov rcx,rbx
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  cmp eax,9
+  jge short 0000000180927922h
+  inc eax
+  lea ecx,[rax+rax*4]
+  add ecx,ecx
+  jmp short 0000000180927927h
+  mov ecx,64h
+  movd xmm0,ecx
+  cvtdq2ps xmm0,xmm0
+  divss xmm7,xmm0
+  subss xmm6,xmm7
+  movaps xmm7,[rsp+20h]
+  jmp short 0000000180927989h
+  movss xmm6,dword ptr [rbx+28h]
+  xor edx,edx
+  call 0000000180927AA0h
+  movss xmm1,dword ptr [rbx+28h]
+  subss xmm6,xmm0
+  xor r8d,r8d
+  mov rcx,rbx
+  call 00000001809131D0h
+  mov r8,[rbx]
+  movaps xmm1,xmm0
+  divss xmm6,dword ptr [186A1FB68h]
+  mov rcx,rbx
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  movd xmm0,eax
+  cvtdq2ps xmm0,xmm0
+  subss xmm6,xmm0
+  mov rcx,[1872F6F28h]
+  mov rbx,[rsp+40h]
+  cmp dword ptr [rcx+0E4h],0
+  jne short 00000001809279A3h
+  call 00000001805E48E0h
+  xorps xmm0,xmm0
+  comiss xmm6,xmm0
+  ja short 00000001809279BAh
+  movd eax,xmm6
+  btr eax,1Fh
+  cmp eax,7F800000h
+  jbe short 00000001809279BDh
+  movaps xmm0,xmm6
+  movaps xmm6,[rsp+30h]
+  add rsp,48h
+  ret
+
+==== EFT.Skill::get_ProgressValue
+  16 Jump @b17
+  23 Call Skill.get_IsInRaid, v34 @ rax_v2 (System.Boolean), this @ rcx (EFT.Skill)
+  33 Not v44 @ ZF_v2 (System.Boolean), v34 @ rax_v2 (System.Boolean)
+  36 ConditionalJump @b8, v44 @ ZF_v2 (System.Boolean)
+  37 Call Skill.get_ProgressEarned, v47 @ xmm0_v5 (System.Single), this @ rcx (EFT.Skill)
+  38 Jump @b9
+  39 Call Skill.CalculateRealEarnedExpForLobby, v48 @ xmm0_v4 (System.Single), this @ rcx (EFT.Skill)
+  41 Move v51 @ rcx_v4 (Il2CppClass<System.Math>), typeof(System.Math)
+  52 CheckNotEqual v62 @ TEMP_v2 (System.Boolean), [v51 @ rcx_v4 (Il2CppClass<System.Math>)+E4], 0
+  53 ConditionalJump @b11, v62 @ TEMP_v2 (System.Boolean)
+  54 CallVoid RuntimeHelpers.RunClassConstructor, typeof(System.Math)
+  66 Jump @b18
+  71 Move v82 @ rcx_v6 (Il2CppClass<System.Math>), typeof(System.Math)
+  82 CheckNotEqual v93 @ TEMP_v4 (System.Boolean), [v82 @ rcx_v6 (Il2CppClass<System.Math>)+E4], 0
+  83 ConditionalJump @b15, v93 @ TEMP_v4 (System.Boolean)
+  84 CallVoid RuntimeHelpers.RunClassConstructor, typeof(System.Math)
+  87 NotImplemented "cvtss2sd xmm0,xmm6"
+  90 Call Math.Round, returnVal1 @ xmm0_v3 (System.Single), 0d, 2, 0
+  92 NotImplemented "cvtsd2ss xmm0,xmm0"
+  96 Return returnVal1 @ xmm0_v3 (System.Single)
+  --- native ---
+  push rbx
+  sub rsp,30h
+  cmp byte ptr [1875E2CD4h],0
+  mov rbx,rcx
+  movaps [rsp+20h],xmm6
+  jne short 00000001809279FFh
+  lea rcx,[1872F6F28h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD4h],1
+  xor edx,edx
+  mov rcx,rbx
+  call 0000000180927750h
+  xor edx,edx
+  mov rcx,rbx
+  test al,al
+  je short 0000000180927A19h
+  call 0000000180927AA0h
+  jmp short 0000000180927A1Eh
+  call 0000000180928580h
+  movaps xmm6,xmm0
+  mov rcx,[1872F6F28h]
+  cmp dword ptr [rcx+0E4h],0
+  jne short 0000000180927A36h
+  call 00000001805E48E0h
+  cmp byte ptr [1875E00AEh],0
+  jne short 0000000180927A57h
+  lea rcx,[1872F6F28h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E00AEh],1
+  mov rcx,[1872F6F28h]
+  cmp dword ptr [rcx+0E4h],0
+  jne short 0000000180927A6Ch
+  call 00000001805E48E0h
+  xorps xmm0,xmm0
+  xor r9d,r9d
+  cvtss2sd xmm0,xmm6
+  xor r8d,r8d
+  mov edx,2
+  call 00000001847B7790h
+  movaps xmm6,[rsp+20h]
+  cvtsd2ss xmm0,xmm0
+  add rsp,30h
+  pop rbx
+  ret
+
+==== EFT.Skill::get_ProgressEarned
+  5 Call Skill.get_IsInRaid, v5 @ rax_v1 (System.Boolean), this @ rcx (EFT.Skill)
+  13 Not v13 @ ZF_v1 (System.Boolean), v5 @ rax_v1 (System.Boolean)
+  16 ConditionalJump @b8, v13 @ ZF_v1 (System.Boolean)
+  17 Move v16 @ rax_v4 (EFT.SkillManager), this.<SkillManager>k__BackingField (EFT.SkillManager)
+  59 Move v48 @ rdx_v2 (Il2CppClass<EFT.Skill>), [this @ rcx (EFT.Skill)]
+  61 Move v50 @ rax_v3, [v48 @ rdx_v2 (Il2CppClass<EFT.Skill>)+1A8]
+  62 Move v51 @ rdx_v3, [v48 @ rdx_v2 (Il2CppClass<EFT.Skill>)+1B0]
+  66 IndirectJump v50 @ rax_v3, v50 @ rax_v3, this @ rcx (EFT.Skill), v51 @ rdx_v3, v53 @ r8, v54 @ r9, returnVal1 @ xmm0, v56 @ xmm1, v57 @ xmm2, v58 @ xmm3
+  36 CheckEqual v32 @ ZF_v4 (System.Boolean), v16.<BonusController>k__BackingField (EFT.BonusController), 0
+  39 ConditionalJump @b8, v32 @ ZF_v4 (System.Boolean)
+  46 Call Skill.get_PointsEarned, v85 @ rax_v7 (System.Single), this @ rcx (EFT.Skill)
+  49 NotImplemented "cvtss2sd xmm2,xmm0"
+  52 Call BonusController.Calculate, returnVal2 @ xmm0_v1 (System.Single), v16.<BonusController>k__BackingField (EFT.BonusController), this @ rcx (EFT.Skill), 0d
+  54 NotImplemented "cvtsd2ss xmm0,xmm0"
+  58 Return returnVal2 @ xmm0_v1 (System.Single)
+  --- native ---
+  push rdi
+  sub rsp,20h
+  xor edx,edx
+  mov rdi,rcx
+  call 0000000180927750h
+  test al,al
+  je short 0000000180927B0Dh
+  mov rax,[rdi+68h]
+  test rax,rax
+  je short 0000000180927B29h
+  cmp qword ptr [rax+770h],0
+  je short 0000000180927B0Dh
+  mov [rsp+30h],rbx
+  mov rdx,[rdi]
+  mov rcx,rdi
+  mov rbx,[rax+770h]
+  mov rax,[rdx+1A8h]
+  mov rdx,[rdx+1B0h]
+  call rax
+  xorps xmm2,xmm2
+  xor r9d,r9d
+  cvtss2sd xmm2,xmm0
+  mov rdx,rdi
+  mov rcx,rbx
+  call 000000018253E160h
+  mov rbx,[rsp+30h]
+  cvtsd2ss xmm0,xmm0
+  add rsp,20h
+  pop rdi
+  ret
+  mov rdx,[rdi]
+  mov rcx,rdi
+  mov rax,[rdx+1A8h]
+  mov rdx,[rdx+1B0h]
+  add rsp,20h
+  pop rdi
+  jmp rax
+  call 00000001805D3CB0h
+
+==== EFT.Skill::get_PointsEarned
+  1 Return this._pointsEarned (System.Single)
+  --- native ---
+  movss xmm0,dword ptr [rcx+54h]
+  ret
+
+==== EFT.Skill::get_Effectiveness
+  1 Return this._effectiveness (System.Single)
+  --- native ---
+  movss xmm0,dword ptr [rcx+58h]
+  ret
+
+==== EFT.Skill::.ctor
+  22 Jump @b24
+  27 Move this._fatigueTimer (System.Single), 3.4028235E+38f
+  29 Call 180661C30, v42 @ rax_v2 (Diz.Binding.BindableEvent), typeof(Diz.Binding.BindableEvent), skillManager @ rdx (EFT.SkillManager), id @ r8 (EFT.ESkillId), skillClass @ r9 (EFT.ESkillClass), v31 @ xmm0, v32 @ xmm1, v33 @ xmm2, v34 @ xmm3
+  41 Move this.OnLevelUp (Diz.Binding.BindableEvent), v42 @ rax_v2 (Diz.Binding.BindableEvent)
+  42 Jump @b9
+  79 CallVoid BaseSkill..ctor, this @ rcx (EFT.Skill), v89 @ stack_28 (SkillAction[])
+  81 Move this.<SkillManager>k__BackingField (EFT.SkillManager), skillManager @ rdx (EFT.SkillManager)
+  92 Jump @b26
+  127 Move this.Buffs (Buff[]), v158 @ stack_30 (Buff[])
+  128 Move this.Id (EFT.ESkillId), id @ r8 (EFT.ESkillId)
+  129 Move this.Class (EFT.ESkillClass), skillClass @ r9 (EFT.ESkillClass)
+  140 Jump @b19
+  187 Call SkillManager.GetEffectiveness, v256 @ xmm0_v2 (System.Single), this.<SkillManager>k__BackingField (EFT.SkillManager), 0
+  188 Move this._effectiveness (System.Single), v256 @ xmm0_v2 (System.Single)
+  207 CheckEqual v289 @ ZF_v11 (System.Boolean), v158.Length, 0
+  214 Move this.Locked (System.Boolean), v289 @ ZF_v11 (System.Boolean)
+  219 Return
+  --- native ---
+  mov [rsp+8],rbx
+  mov [rsp+10h],rbp
+  mov [rsp+18h],rsi
+  mov [rsp+20h],rdi
+  push r14
+  sub rsp,20h
+  cmp byte ptr [1875E2CD5h],0
+  mov esi,r9d
+  movzx ebp,r8b
+  mov rdi,rdx
+  mov rbx,rcx
+  jne short 0000000180927B98h
+  lea rcx,[1872C8480h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD5h],1
+  mov dword ptr [rbx+5Ch],7F7FFFFFh
+  mov rcx,[1872C8480h]
+  call 0000000180661C30h
+  cmp dword ptr [1875E1EC0h],0
+  lea r14,[187605F20h]
+  mov [rbx+60h],rax
+  je short 0000000180927C0Bh
+  lea r8,[rbx+60h]
+  shr r8,0Ch
+  and r8d,1FFFFFh
+  mov edx,r8d
+  shr rdx,6
+  and r8d,3Fh
+  prefetchw [r14+rdx*8+462E0h]
+  nop dword ptr [rax]
+  nop word ptr [rax+rax]
+  mov rax,[r14+rdx*8+462E0h]
+  mov rcx,rax
+  bts rcx,r8
+  lock cmpxchg [r14+rdx*8+462E0h],rcx
+  jne short 0000000180927BF0h
+  mov rdx,[rsp+50h]
+  xor r8d,r8d
+  mov rcx,rbx
+  call 0000000180912EF0h
+  mov eax,[1875E1EC0h]
+  mov [rbx+68h],rdi
+  test eax,eax
+  je short 0000000180927C71h
+  lea r8,[rbx+68h]
+  shr r8,0Ch
+  and r8d,1FFFFFh
+  mov edx,r8d
+  shr rdx,6
+  and r8d,3Fh
+  prefetchw [r14+rdx*8+462E0h]
+  nop dword ptr [rax]
+  mov rax,[r14+rdx*8+462E0h]
+  mov rcx,rax
+  bts rcx,r8
+  lock cmpxchg [r14+rdx*8+462E0h],rcx
+  jne short 0000000180927C50h
+  mov eax,[1875E1EC0h]
+  mov rdi,[rsp+58h]
+  mov [rbx+48h],rdi
+  mov [rbx+10h],bpl
+  mov [rbx+50h],esi
+  test eax,eax
+  je short 0000000180927CCBh
+  lea r8,[rbx+48h]
+  shr r8,0Ch
+  and r8d,1FFFFFh
+  mov edx,r8d
+  shr rdx,6
+  and r8d,3Fh
+  prefetchw [r14+rdx*8+462E0h]
+  nop dword ptr [rax+rax]
+  mov rax,[r14+rdx*8+462E0h]
+  mov rcx,rax
+  bts rcx,r8
+  lock cmpxchg [r14+rdx*8+462E0h],rcx
+  jne short 0000000180927CB0h
+  mov rcx,[rbx+68h]
+  test rcx,rcx
+  je short 0000000180927D0Eh
+  xor r8d,r8d
+  xor edx,edx
+  call 0000000180923090h
+  movss dword ptr [rbx+58h],xmm0
+  test rdi,rdi
+  je short 0000000180927D0Eh
+  cmp qword ptr [rdi+18h],0
+  mov rbp,[rsp+38h]
+  mov rsi,[rsp+40h]
+  sete al
+  mov rdi,[rsp+48h]
+  mov [rbx+70h],al
+  mov rbx,[rsp+30h]
+  add rsp,20h
+  pop r14
+  ret
+  call 00000001805D3CB0h
+
+==== EFT.Skill::UpdateFromServer
+  15 Call 180898720, v20 @ rax_v1, this @ rcx (EFT.Skill), skillPacket @ rdx (EFT.ChangeSkillExperiencePacket), silent @ r8 (System.Boolean), methodInfo @ r9 (Il2CppMethodInfo), this.<Current>k__BackingField (System.Single), skillPacket.Value (System.Single), v22 @ xmm2, v23 @ xmm3
+  19 Call 180898720, v27 @ rax_v2, this @ rcx (EFT.Skill), skillPacket @ rdx (EFT.ChangeSkillExperiencePacket), silent @ r8 (System.Boolean), methodInfo @ r9 (Il2CppMethodInfo), this._pointsEarned (System.Single), skillPacket.PointsEarned (System.Single), v22 @ xmm2, v23 @ xmm3
+  23 Call 180898720, v31 @ rax_v3, this @ rcx (EFT.Skill), skillPacket @ rdx (EFT.ChangeSkillExperiencePacket), silent @ r8 (System.Boolean), methodInfo @ r9 (Il2CppMethodInfo), this._effectiveness (System.Single), skillPacket.Effectiveness (System.Single), v22 @ xmm2, v23 @ xmm3
+  24 Move v32 @ r9_v1 (Il2CppClass<EFT.Skill>), [this @ rcx (EFT.Skill)]
+  30 Move this._effectiveness (System.Single), skillPacket.Effectiveness (System.Single)
+  32 Move this._pointsEarned (System.Single), skillPacket.PointsEarned (System.Single)
+  35 Call BaseSkill.SetCurrent, v41 @ rax_v5, this @ rcx (EFT.Skill), skillPacket.Value (System.Single), silent @ r8 (System.Boolean)
+  43 CheckEqual v49 @ ZF_v1 (System.Boolean), v20 @ rax_v1, 0
+  46 ConditionalJump @b10, v49 @ ZF_v1 (System.Boolean)
+  50 ConditionalJump @b10, v49 @ ZF_v1 (System.Boolean)
+  89 Return
+  51 Move v89 @ rcx_v3 (Diz.Binding.BindableEvent), this.SkillExperienceChanged (Diz.Binding.BindableEvent)
+  59 CheckEqual v65 @ ZF_v3 (System.Boolean), this.SkillExperienceChanged (Diz.Binding.BindableEvent), 0
+  62 ConditionalJump @b10, v65 @ ZF_v3 (System.Boolean)
+  63 Move v90 @ rcx_v4 (System.Action), v89._onChange (System.Action)
+  71 CheckEqual v64 @ ZF_v4 (System.Boolean), v89._onChange (System.Action), 0
+  74 ConditionalJump @b10, v64 @ ZF_v4 (System.Boolean)
+  78 IndirectCall v90.invoke_impl (System.IntPtr), v94 @ rax_v8, v90.method_code (System.IntPtr), v90.method (System.IntPtr), silent @ r8 (System.Boolean), [v32 @ r9_v1 (Il2CppClass<EFT.Skill>)+200], this._effectiveness (System.Single), skillPacket.Value (System.Single), skillPacket.PointsEarned (System.Single), v23 @ xmm3
+  --- native ---
+  mov [rsp+8],rbx
+  mov [rsp+10h],rbp
+  mov [rsp+18h],rsi
+  push rdi
+  push r14
+  push r15
+  sub rsp,40h
+  movss xmm1,dword ptr [rdx+4]
+  movzx esi,r8b
+  movss xmm0,dword ptr [rcx+28h]
+  mov rdi,rdx
+  mov r15,rcx
+  call 0000000180898720h
+  movss xmm1,dword ptr [rdi+0Ch]
+  movzx ebx,al
+  movss xmm0,dword ptr [r15+54h]
+  call 0000000180898720h
+  movss xmm1,dword ptr [rdi+8]
+  movzx r14d,al
+  movss xmm0,dword ptr [r15+58h]
+  call 0000000180898720h
+  mov r9,[r15]
+  movzx ebp,al
+  movss xmm1,dword ptr [rdi+8]
+  movzx r8d,sil
+  movss xmm2,dword ptr [rdi+0Ch]
+  mov rcx,r15
+  movss dword ptr [r15+58h],xmm1
+  movss xmm1,dword ptr [rdi+4]
+  movss dword ptr [r15+54h],xmm2
+  mov rax,[r9+1F8h]
+  mov r9,[r9+200h]
+  call rax
+  test bl,bl
+  je short 0000000180927DE1h
+  xor bpl,1
+  xor r14b,1
+  or bpl,r14b
+  je short 0000000180927DE1h
+  mov rcx,[r15+20h]
+  test rcx,rcx
+  je short 0000000180927DE1h
+  mov rcx,[rcx+10h]
+  test rcx,rcx
+  je short 0000000180927DE1h
+  mov rax,[rcx+18h]
+  mov rdx,[rcx+28h]
+  mov rcx,[rcx+40h]
+  call rax
+  mov rbx,[rsp+60h]
+  mov rbp,[rsp+68h]
+  mov rsi,[rsp+70h]
+  add rsp,40h
+  pop r15
+  pop r14
+  pop rdi
+  ret
+
+==== EFT.Skill::UpdateFromInfo
+  17 Jump @b5
+  33 Move v59 @ xmm1_v2 (System.Single), skillInfo.Progress (System.Single)
+  46 CheckGreaterOrEqual v56 @ TEMP_v2 (System.Boolean), skillInfo.Progress (System.Single), 0
+  47 ConditionalJump @b14, v56 @ TEMP_v2 (System.Boolean)
+  -1 Move v59 @ xmm1_v2 (System.Single), 0
+  53 Move this.<Current>k__BackingField (System.Single), v59 @ xmm1_v2 (System.Single)
+  57 Call Skill.SetPointsEarnedInSession, v67 @ rax_v4, this @ rcx (EFT.Skill), skillInfo.PointsEarnedDuringSession (System.Single), 1
+  58 Move v68 @ rcx_v3 (Il2CppClass<EFT.DateTimeExtensions>), typeof(EFT.DateTimeExtensions)
+  71 CheckNotEqual v81 @ TEMP_v3 (System.Boolean), [v68 @ rcx_v3 (Il2CppClass<EFT.DateTimeExtensions>)+E4], 0
+  72 ConditionalJump @b8, v81 @ TEMP_v3 (System.Boolean)
+  73 CallVoid RuntimeHelpers.RunClassConstructor, typeof(EFT.DateTimeExtensions)
+  76 Call DateTimeExtensions.UniversalDateTimeFromUnixTime, v86 @ rax_v6 (System.DateTime), skillInfo.LastAccess (System.Int32)
+  78 Move this.LastCall (System.DateTime), v86 @ rax_v6 (System.DateTime)
+  85 CallVoid Skill.UpdateRules, this @ rcx (EFT.Skill)
+  86 Return
+  --- native ---
+  mov [rsp+8],rbx
+  push rdi
+  sub rsp,30h
+  cmp byte ptr [1875E2CD6h],0
+  mov rdi,rdx
+  mov rbx,rcx
+  jne short 0000000180927E31h
+  lea rcx,[187302168h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD6h],1
+  test rdi,rdi
+  je short 0000000180927EAFh
+  movss xmm1,dword ptr [rdi+14h]
+  xorps xmm0,xmm0
+  mov r9,[rbx]
+  maxss xmm1,xmm0
+  mov r8b,1
+  movaps [rsp+20h],xmm6
+  mov rcx,rbx
+  movss dword ptr [rbx+28h],xmm1
+  mov rax,[r9+1E8h]
+  mov r9,[r9+1F0h]
+  movss xmm1,dword ptr [rdi+18h]
+  call rax
+  mov rcx,[187302168h]
+  movd xmm6,dword ptr [rdi+1Ch]
+  cvtdq2pd xmm6,xmm6
+  cmp dword ptr [rcx+0E4h],0
+  jne short 0000000180927E88h
+  call 00000001805E48E0h
+  xor edx,edx
+  movaps xmm0,xmm6
+  call 00000001824D8990h
+  xor edx,edx
+  mov [rbx+30h],rax
+  mov rcx,rbx
+  movaps xmm6,[rsp+20h]
+  mov rbx,[rsp+40h]
+  add rsp,30h
+  pop rdi
+  jmp near ptr 0000000180928380h
+  call 00000001805D3CB0h
+
+==== EFT.Skill::SetPointsEarnedInSession
+  3 Move this._pointsEarned (System.Single), fatigue @ xmm1 (System.Single)
+  12 Not v13 @ ZF_v1 (System.Boolean), updateEffectiveness @ r8 (System.Boolean)
+  15 ConditionalJump @b8, v13 @ ZF_v1 (System.Boolean)
+  35 Return
+  28 NotImplemented "cvttss2si edx,xmm1"
+  30 Call SkillManager.GetEffectiveness, v28 @ xmm0_v2 (System.Single), this.<SkillManager>k__BackingField (EFT.SkillManager), v44 @ rdx (System.Int32)
+  31 Move this._effectiveness (System.Single), v28 @ xmm0_v2 (System.Single)
+  --- native ---
+  push rbx
+  sub rsp,20h
+  movss dword ptr [rcx+54h],xmm1
+  mov rbx,rcx
+  test r8b,r8b
+  je short 0000000180927EEDh
+  mov rcx,[rcx+68h]
+  test rcx,rcx
+  je short 0000000180927EF3h
+  cvttss2si edx,xmm1
+  xor r8d,r8d
+  call 0000000180923090h
+  movss dword ptr [rbx+58h],xmm0
+  add rsp,20h
+  pop rbx
+  ret
+  call 00000001805D3CB0h
+
+==== EFT.Skill::CalculateExpOnFirstLevels
+  13 Call BaseSkill.ClampCurrent, v18 @ xmm0_v1 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  14 Move v19 @ r8_v2 (Il2CppClass<EFT.Skill>), [this @ rcx (EFT.Skill)]
+  19 Call BaseSkill.GetLevelForValue, v24 @ rax_v2 (System.Int32), this @ rcx (EFT.Skill), v18 @ xmm0_v1 (System.Single)
+  23 Call 1806B58A4, v32 @ rax_v3, this @ rcx (EFT.Skill), v25 @ rdx, [v19 @ r8_v2 (Il2CppClass<EFT.Skill>)+1A0], v26 @ r9, this.<Current>k__BackingField (System.Single), 100f, v27 @ xmm2, v28 @ xmm3
+  34 Add v43 @ rcx_v2, v24 @ rax_v2 (System.Int32), 1
+  39 Multiply v48 @ xmm1_v5 (System.Single), this.<Current>k__BackingField (System.Single), v43 @ rcx_v2
+  40 Divide v94 @ xmm1_v8 (System.Single), v48 @ xmm1_v5 (System.Single), 10f
+  43 CheckLessOrEqual v52 @ TEMP_v3 (System.Boolean), val @ xmm1 (System.Single), 0
+  44 ConditionalJump @b12, v52 @ TEMP_v3 (System.Boolean)
+  45 Add v53 @ rax_v5, v24 @ rax_v2 (System.Int32), 1
+  46 Multiply v54 @ TEMP_v5, v53 @ rax_v5, 4
+  47 Add v55 @ rcx_v4, v53 @ rax_v5, v54 @ TEMP_v5
+  48 Add v88 @ rcx_v6, v55 @ rcx_v4, v55 @ rcx_v4
+  -1 Move v84 @ rdi_v4 (System.Int32), v24 @ rax_v2 (System.Int32)
+  -1 Move v92 @ xmm7_v4 (System.Single), 0
+  -1 Move v96 @ xmm6_v4 (System.Single), val @ xmm1 (System.Single)
+  -1 Move returnVal1 @ xmm0_v5 (System.Single), 0
+  60 CheckGreaterOrEqual v108 @ TEMP_v7 (System.Boolean), v88 @ rcx_v6, 100
+  61 ConditionalJump @b10, v108 @ TEMP_v7 (System.Boolean)
+  134 Return returnVal1 @ xmm0_v5 (System.Single)
+  64 Subtract v91 @ xmm0_v13 (System.Single), v88 @ rcx_v6, v94 @ xmm1_v8 (System.Single)
+  77 CheckLessOrEqual v181 @ TEMP_v14 (System.Boolean), v91 @ xmm0_v13 (System.Single), v96 @ xmm6_v4 (System.Single)
+  78 ConditionalJump @b8, v181 @ TEMP_v14 (System.Boolean)
+  121 CheckLessOrEqual v115 @ TEMP_v10 (System.Boolean), v96 @ xmm6_v4 (System.Single), 0
+  -1 Move v156 @ xmm7_v6 (System.Single), v92 @ xmm7_v4 (System.Single)
+  122 ConditionalJump @b9, v115 @ TEMP_v10 (System.Boolean)
+  -1 Move v61 @ xmm3_v4 (System.Single), v96 @ xmm6_v4 (System.Single)
+  80 Jump @b13
+  -1 Move v61 @ xmm3_v4 (System.Single), v91 @ xmm0_v13 (System.Single)
+  123 Add v157 @ xmm7_v5 (System.Single), v92 @ xmm7_v4 (System.Single), v96 @ xmm6_v4 (System.Single)
+  -1 Move returnVal1 @ xmm0_v5 (System.Single), v157 @ xmm7_v5 (System.Single)
+  125 Jump @b14
+  -1 Move returnVal1 @ xmm0_v5 (System.Single), v156 @ xmm7_v6 (System.Single)
+  108 Jump @b14
+  82 Add v87 @ rax_v8, v84 @ rdi_v4 (System.Int32), 1
+  85 Subtract v96 @ xmm6_v4 (System.Single), v96 @ xmm6_v4 (System.Single), v91 @ xmm0_v13 (System.Single)
+  87 Add v84 @ rdi_v4 (System.Int32), v84 @ rdi_v4 (System.Int32), 1
+  88 Add v88 @ rcx_v6, v88 @ rcx_v6, 10
+  99 Divide v191 @ xmm2_v5 (System.Single), 10f, v87 @ rax_v8
+  101 Multiply v59 @ xmm2_v6 (System.Single), v191 @ xmm2_v5 (System.Single), v61 @ xmm3_v4 (System.Single)
+  102 Add v156 @ xmm7_v6 (System.Single), v92 @ xmm7_v4 (System.Single), v59 @ xmm2_v6 (System.Single)
+  105 CheckGreater v63 @ TEMP_v16 (System.Boolean), v96 @ xmm6_v4 (System.Single), 0
+  -1 Move v92 @ xmm7_v4 (System.Single), v156 @ xmm7_v6 (System.Single)
+  -1 Move v94 @ xmm1_v8 (System.Single), 0
+  106 ConditionalJump @b15, v63 @ TEMP_v16 (System.Boolean)
+  --- native ---
+  mov [rsp+8],rbx
+  push rdi
+  sub rsp,50h
+  movaps [rsp+40h],xmm6
+  xor r8d,r8d
+  movaps [rsp+30h],xmm7
+  movaps xmm6,xmm1
+  movss xmm1,dword ptr [rcx+28h]
+  mov rbx,rcx
+  movaps [rsp+20h],xmm8
+  xorps xmm7,xmm7
+  xorps xmm8,xmm8
+  call 00000001809131D0h
+  mov r8,[rbx]
+  movaps xmm1,xmm0
+  mov rcx,rbx
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  movss xmm1,dword ptr [186A1FB68h]
+  mov edi,eax
+  movss xmm0,dword ptr [rbx+28h]
+  call 00000001806B58A4h
+  comiss xmm6,xmm8
+  lea ecx,[rdi+1]
+  movss xmm4,dword ptr [186A1F91Ch]
+  movaps xmm1,xmm0
+  movd xmm0,ecx
+  cvtdq2ps xmm0,xmm0
+  mulss xmm1,xmm0
+  divss xmm1,xmm4
+  jbe short 0000000180927FEDh
+  lea eax,[rdi+1]
+  lea ecx,[rax+rax*4]
+  add ecx,ecx
+  nop dword ptr [rax]
+  cmp ecx,64h
+  jge short 0000000180927FDEh
+  movd xmm0,ecx
+  cvtdq2ps xmm0,xmm0
+  subss xmm0,xmm1
+  comiss xmm0,xmm6
+  jbe short 0000000180927FAAh
+  movaps xmm3,xmm6
+  jmp short 0000000180927FADh
+  movaps xmm3,xmm0
+  lea eax,[rdi+1]
+  movaps xmm2,xmm4
+  movd xmm1,eax
+  subss xmm6,xmm0
+  cvtdq2ps xmm1,xmm1
+  inc edi
+  add ecx,0Ah
+  comiss xmm6,xmm8
+  divss xmm2,xmm1
+  movaps xmm1,xmm8
+  mulss xmm2,xmm3
+  addss xmm7,xmm2
+  ja short 0000000180927F90h
+  movaps xmm0,xmm7
+  jmp short 0000000180927FF0h
+  comiss xmm6,xmm8
+  jbe short 0000000180927FD9h
+  addss xmm7,xmm6
+  movaps xmm0,xmm7
+  jmp short 0000000180927FF0h
+  xorps xmm0,xmm0
+  mov rbx,[rsp+60h]
+  movaps xmm6,[rsp+40h]
+  movaps xmm7,[rsp+30h]
+  movaps xmm8,[rsp+20h]
+  add rsp,50h
+  pop rdi
+  ret
+
+==== EFT.Skill::CalculateLevelExp
+  10 CheckGreaterOrEqual v11 @ TEMP_v1 (System.Boolean), level @ rdx (System.Int32), 9
+  11 ConditionalJump @b4, v11 @ TEMP_v1 (System.Boolean)
+  12 Add v12 @ rax_v2, level @ rdx (System.Int32), 1
+  13 Multiply v13 @ TEMP_v2, v12 @ rax_v2, 4
+  14 Add v14 @ rax_v3, v12 @ rax_v2, v13 @ TEMP_v2
+  15 Add returnVal1 @ rax_v4 (System.Int32), v14 @ rax_v3, v14 @ rax_v3
+  16 Return returnVal1 @ rax_v4 (System.Int32)
+  18 Return 100
+  --- native ---
+  cmp edx,9
+  jge short 000000018092801Eh
+  lea eax,[rdx+1]
+  lea eax,[rax+rax*4]
+  add eax,eax
+  ret
+  mov eax,64h
+  ret
+
+==== EFT.Skill::AddPointsEarnedForWorkout
+  0 Add v0 @ xmm1_v1 (System.Single), pointsEarnedDelta @ xmm1 (System.Single), this._pointsEarned (System.Single)
+  1 Move this._pointsEarned (System.Single), v0 @ xmm1_v1 (System.Single)
+  2 Return
+  --- native ---
+  addss xmm1,dword ptr [rcx+54h]
+  movss dword ptr [rcx+54h],xmm1
+  ret
+
+==== EFT.Skill::UseEffectiveness
+  17 Jump @b34
+  22 Move v47 @ rax_v3, [1876007C0]
+  33 CheckNotEqual v44 @ TEMP_v2 (System.Boolean), [1876007C0], 0
+  -1 Move v271 @ rcx_v13 (EFT.Skill), v32 @ rcx_v1 (EFT.Skill)
+  34 ConditionalJump @b42, v44 @ TEMP_v2 (System.Boolean)
+  36 Call 1805DD390, v47 @ rax_v3, 6539456048, v21 @ rdx (System.Int32), v265 @ r8_v3 (Il2CppMethodInfo), v23 @ r9, v155 @ xmm0_v17 (System.Single), v149 @ xmm1_v4 (System.Single), v25 @ xmm2, v26 @ xmm3
+  44 CheckEqual v54 @ ZF_v27 (System.Boolean), v47 @ rax_v3, 0
+  47 ConditionalJump @b35, v54 @ ZF_v27 (System.Boolean)
+  53 IndirectCall v47 @ rax_v3, v77 @ rax_v4, v271 @ rcx_v13 (EFT.Skill), v21 @ rdx (System.Int32), v265 @ r8_v3 (Il2CppMethodInfo), v23 @ r9, v155 @ xmm0_v17 (System.Single), v149 @ xmm1_v4 (System.Single), v25 @ xmm2, v26 @ xmm3
+  66 CheckLessOrEqual v90 @ TEMP_v5 (System.Boolean), v155 @ xmm0_v17 (System.Single), v32._fatigueTimer (System.Single)
+  67 ConditionalJump @b36, v90 @ TEMP_v5 (System.Boolean)
+  48 Move [1876007C0], v47 @ rax_v3
+  -1 Move v271 @ rcx_v13 (EFT.Skill), 6539456048
+  294 Newobj v187 @ rax_v30 (System.MissingMethodException), typeof(System.MissingMethodException)
+  297 Call 18064F8B0, v222 @ rax_v31, v187 @ rax_v30 (System.MissingMethodException), 0, v265 @ r8_v3 (Il2CppMethodInfo), v23 @ r9, v155 @ xmm0_v17 (System.Single), v32._pointsEarned (System.Single), v25 @ xmm2, v26 @ xmm3
+  298 Interrupt
+  68 Move v106 @ xmm7_v6 (System.Single), v32._pointsEarned (System.Single)
+  69 Move v32._effectiveness (System.Single), 1f
+  -1 Move v190 @ rax_v22 (Il2CppClass<Comfort.Common.Singleton`1<EFT.GlobalConfiguration>>), typeof(Il2CppClass<Comfort.Common.Singleton`1<EFT.GlobalConfiguration>>)
+  81 Jump @b10
+  119 Call 1807003F0, v135 @ rax_v6, v271 @ rcx_v13 (EFT.Skill), v21 @ rdx (System.Int32), v265 @ r8_v3 (Il2CppMethodInfo), v23 @ r9, v149 @ xmm1_v4 (System.Single), v149 @ xmm1_v4 (System.Single), v25 @ xmm2, v26 @ xmm3
+  135 CheckLessOrEqual v219 @ TEMP_v9 (System.Boolean), v135 @ rax_v6, 0
+  -1 Move v264 @ xmm8_v4 (System.Single), 0
+  -1 Move v232 @ rdi_v4, 0
+  -1 Move v274 @ xmm6_v6 (System.Single), v149 @ xmm1_v4 (System.Single)
+  -1 Move v227 @ xmm8_v2 (System.Single), 0
+  -1 Move v229 @ r8_v1 (Il2CppMethodInfo), v265 @ r8_v3 (Il2CppMethodInfo)
+  -1 Move v155 @ xmm0_v17 (System.Single), v149 @ xmm1_v4 (System.Single)
+  -1 Move v426 @ rcx_v6 (EFT.Skill), v271 @ rcx_v13 (EFT.Skill)
+  136 ConditionalJump @b20, v219 @ TEMP_v9 (System.Boolean)
+  300 Newobj v410 @ rax_v27 (System.MissingMethodException), typeof(System.MissingMethodException)
+  303 Call 18064F8B0, v462 @ rax_v28, v410 @ rax_v27 (System.MissingMethodException), 0, v265 @ r8_v3 (Il2CppMethodInfo), v23 @ r9, v155 @ xmm0_v17 (System.Single), v32._pointsEarned (System.Single), v25 @ xmm2, v26 @ xmm3
+  304 Return v155 @ xmm0_v17 (System.Single)
+  84 Move v192 @ rax_v23, [v190 @ rax_v22 (Il2CppClass<Comfort.Common.Singleton`1<EFT.GlobalConfiguration>>)+A8]
+  85 Move v193 @ rcx_v17, [v192 @ rax_v23+10]
+  86 Move v108 @ rax_v24, [v193 @ rcx_v17+A0]
+  87 Move v271 @ rcx_v13 (EFT.Skill), [v108 @ rax_v24]
+  95 CheckEqual v201 @ ZF_v23 (System.Boolean), [v108 @ rax_v24], 0
+  98 ConditionalJump @b28, v201 @ ZF_v23 (System.Boolean)
+  150 CheckLessOrEqual v307 @ TEMP_v20 (System.Boolean), v274 @ xmm6_v6 (System.Single), 1f
+  151 ConditionalJump @b16, v307 @ TEMP_v20 (System.Boolean)
+  217 CheckLess v332 @ TEMP_v12 (System.Boolean), 1f, v32._effectiveness (System.Single)
+  218 ConditionalJump @b39, v332 @ TEMP_v12 (System.Boolean)
+  113 CheckGreater v112 @ TEMP_v30 (System.Boolean), [v271 @ rcx_v13 (EFT.Skill)+12C], v32._pointsEarned (System.Single)
+  114 ConditionalJump @b37, v112 @ TEMP_v30 (System.Boolean)
+  291 Throw typeof(System.NullReferenceException)
+  292 Interrupt
+  -1 Move v411 @ xmm0_v10 (System.Single), 1f
+  153 Jump @b38
+  -1 Move v411 @ xmm0_v10 (System.Single), v274 @ xmm6_v6 (System.Single)
+  219 Move v425 @ rax_v9, [1876007C0]
+  230 CheckNotEqual v347 @ TEMP_v14 (System.Boolean), [1876007C0], 0
+  231 ConditionalJump @b40, v347 @ TEMP_v14 (System.Boolean)
+  290 Return v227 @ xmm8_v2 (System.Single)
+  -1 Move v106 @ xmm7_v6 (System.Single), [v271 @ rcx_v13 (EFT.Skill)+12C]
+  116 Move v32._pointsEarned (System.Single), v106 @ xmm7_v6 (System.Single)
+  155 Subtract v274 @ xmm6_v6 (System.Single), v274 @ xmm6_v6 (System.Single), v411 @ xmm0_v10 (System.Single)
+  156 Multiply v412 @ xmm0_v11 (System.Single), v411 @ xmm0_v10 (System.Single), v32._effectiveness (System.Single)
+  157 NotImplemented "cvttss2si eax,xmm1"
+  158 Add v264 @ xmm8_v4 (System.Single), v264 @ xmm8_v4 (System.Single), v412 @ xmm0_v11 (System.Single)
+  159 Add v155 @ xmm0_v17 (System.Single), v412 @ xmm0_v11 (System.Single), v32._pointsEarned (System.Single)
+  160 NotImplemented "cvttss2si ecx,xmm0"
+  161 Move v32._pointsEarned (System.Single), v155 @ xmm0_v17 (System.Single)
+  174 CheckLessOrEqual v240 @ TEMP_v23 (System.Boolean), v271 @ rcx_v13 (EFT.Skill), v135 @ rax_v6
+  175 ConditionalJump @b43, v240 @ TEMP_v23 (System.Boolean)
+  233 Call 1805DD390, v425 @ rax_v9, 6539456048, v21 @ rdx (System.Int32), v229 @ r8_v1 (Il2CppMethodInfo), v23 @ r9, v155 @ xmm0_v17 (System.Single), v32._pointsEarned (System.Single), v25 @ xmm2, v26 @ xmm3
+  241 CheckEqual v394 @ ZF_v14 (System.Boolean), v425 @ rax_v9, 0
+  -1 Move v265 @ r8_v3 (Il2CppMethodInfo), v229 @ r8_v1 (Il2CppMethodInfo)
+  244 ConditionalJump @b41, v394 @ ZF_v14 (System.Boolean)
+  246 IndirectCall v425 @ rax_v9, v437 @ rax_v10, v426 @ rcx_v6 (EFT.Skill), v21 @ rdx (System.Int32), v229 @ r8_v1 (Il2CppMethodInfo), v23 @ r9, v155 @ xmm0_v17 (System.Single), v32._pointsEarned (System.Single), v25 @ xmm2, v26 @ xmm3
+  -1 Move v493 @ rax_v13 (Il2CppClass<Comfort.Common.Singleton`1<EFT.GlobalConfiguration>>), typeof(Il2CppClass<Comfort.Common.Singleton`1<EFT.GlobalConfiguration>>)
+  259 Jump @b26
+  177 NotImplemented "cvttss2si edx,xmm0"
+  185 CheckEqual v248 @ ZF_v20 (System.Boolean), v32.<SkillManager>k__BackingField (EFT.SkillManager), 0
+  188 ConditionalJump @b28, v248 @ ZF_v20 (System.Boolean)
+  192 Add v232 @ rdi_v4, v232 @ rdi_v4, 1
+  204 CheckLess v273 @ TEMP_v25 (System.Boolean), v232 @ rdi_v4, v135 @ rax_v6
+  -1 Move v227 @ xmm8_v2 (System.Single), v264 @ xmm8_v4 (System.Single)
+  -1 Move v229 @ r8_v1 (Il2CppMethodInfo), v265 @ r8_v3 (Il2CppMethodInfo)
+  -1 Move v426 @ rcx_v6 (EFT.Skill), v271 @ rcx_v13 (EFT.Skill)
+  205 ConditionalJump @b14, v273 @ TEMP_v25 (System.Boolean)
+  245 Move [1876007C0], v425 @ rax_v9
+  -1 Move v426 @ rcx_v6 (EFT.Skill), 6539456048
+  262 Move v495 @ rax_v14, [v493 @ rax_v13 (Il2CppClass<Comfort.Common.Singleton`1<EFT.GlobalConfiguration>>)+A8]
+  263 Move v496 @ rcx_v8, [v495 @ rax_v14+10]
+  264 Move v237 @ rax_v15, [v496 @ rcx_v8+A0]
+  265 Move v239 @ rcx_v9, [v237 @ rax_v15]
+  273 CheckEqual v249 @ ZF_v13 (System.Boolean), [v237 @ rax_v15], 0
+  -1 Move v265 @ r8_v3 (Il2CppMethodInfo), v229 @ r8_v1 (Il2CppMethodInfo)
+  276 ConditionalJump @b28, v249 @ ZF_v13 (System.Boolean)
+  190 Call SkillManager.GetEffectiveness, v155 @ xmm0_v17 (System.Single), v32.<SkillManager>k__BackingField (EFT.SkillManager), v21 @ rdx (System.Int32)
+  191 Move v32._effectiveness (System.Single), v155 @ xmm0_v17 (System.Single)
+  -1 Move v265 @ r8_v3 (Il2CppMethodInfo), 0
+  -1 Move v271 @ rcx_v13 (EFT.Skill), v32.<SkillManager>k__BackingField (EFT.SkillManager)
+  279 Add v349 @ xmm0_v8 (System.Single), [v239 @ rcx_v9+134], v155 @ xmm0_v17 (System.Single)
+  280 Move v32._fatigueTimer (System.Single), v349 @ xmm0_v8 (System.Single)
+  --- native ---
+  push rbx
+  sub rsp,50h
+  cmp byte ptr [1875E2CD7h],0
+  mov rbx,rcx
+  movaps [rsp+40h],xmm6
+  movaps xmm6,xmm1
+  jne short 0000000180928072h
+  lea rcx,[187302178h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD7h],1
+  mov rax,[1876007C0h]
+  test rax,rax
+  jne short 000000018092809Ah
+  lea rcx,[185C82E30h]
+  call 00000001805DD390h
+  test rax,rax
+  je near ptr 0000000180928231h
+  mov [1876007C0h],rax
+  mov [rsp+60h],rsi
+  mov [rsp+68h],rdi
+  movaps [rsp+30h],xmm7
+  movaps [rsp+20h],xmm8
+  call rax
+  comiss xmm0,dword ptr [rbx+5Ch]
+  jbe short 0000000180928115h
+  movss xmm7,dword ptr [rbx+54h]
+  mov dword ptr [rbx+58h],3F800000h
+  mov rax,[187302178h]
+  mov rax,[rax+20h]
+  test byte ptr [rax+135h],1
+  jne short 00000001809280DFh
+  mov rcx,rax
+  call 00000001805F1600h
+  mov rax,[rax+0A8h]
+  mov rcx,[rax+10h]
+  mov rax,[rcx+0A0h]
+  mov rcx,[rax]
+  test rcx,rcx
+  je near ptr 000000018092822Bh
+  movd xmm0,dword ptr [rcx+12Ch]
+  cvtdq2ps xmm0,xmm0
+  comiss xmm0,xmm7
+  ja short 0000000180928110h
+  movaps xmm7,xmm0
+  movss dword ptr [rbx+54h],xmm7
+  movaps xmm0,xmm6
+  xorps xmm8,xmm8
+  call 00000001807003F0h
+  movss xmm7,dword ptr [186A1F308h]
+  xor edi,edi
+  mov esi,eax
+  test eax,eax
+  jle short 000000018092818Ah
+  comiss xmm6,xmm7
+  movss xmm1,dword ptr [rbx+54h]
+  jbe short 0000000180928140h
+  movaps xmm0,xmm7
+  jmp short 0000000180928143h
+  movaps xmm0,xmm6
+  subss xmm6,xmm0
+  mulss xmm0,dword ptr [rbx+58h]
+  cvttss2si eax,xmm1
+  addss xmm8,xmm0
+  addss xmm0,xmm1
+  cvttss2si ecx,xmm0
+  movss dword ptr [rbx+54h],xmm0
+  cmp ecx,eax
+  jle short 0000000180928184h
+  mov rcx,[rbx+68h]
+  cvttss2si edx,xmm0
+  test rcx,rcx
+  je near ptr 000000018092822Bh
+  xor r8d,r8d
+  call 0000000180923090h
+  movss dword ptr [rbx+58h],xmm0
+  inc edi
+  cmp edi,esi
+  jl short 0000000180928131h
+  comiss xmm7,dword ptr [rbx+58h]
+  jb short 0000000180928207h
+  mov rax,[1876007C0h]
+  test rax,rax
+  jne short 00000001809281B8h
+  lea rcx,[185C82E30h]
+  call 00000001805DD390h
+  test rax,rax
+  je near ptr 0000000180928248h
+  mov [1876007C0h],rax
+  call rax
+  mov rax,[187302178h]
+  movaps xmm6,xmm0
+  mov rax,[rax+20h]
+  test byte ptr [rax+135h],1
+  jne short 00000001809281D9h
+  mov rcx,rax
+  call 00000001805F1600h
+  mov rax,[rax+0A8h]
+  mov rcx,[rax+10h]
+  mov rax,[rcx+0A0h]
+  mov rcx,[rax]
+  test rcx,rcx
+  je short 000000018092822Bh
+  movd xmm0,dword ptr [rcx+134h]
+  cvtdq2ps xmm0,xmm0
+  addss xmm0,xmm6
+  movss dword ptr [rbx+5Ch],xmm0
+  movaps xmm7,[rsp+30h]
+  movaps xmm0,xmm8
+  movaps xmm8,[rsp+20h]
+  mov rdi,[rsp+68h]
+  mov rsi,[rsp+60h]
+  movaps xmm6,[rsp+40h]
+  add rsp,50h
+  pop rbx
+  ret
+  call 00000001805D3CB0h
+  int 3
+  lea rcx,[185C82E30h]
+  call 0000000180651C00h
+  mov rcx,rax
+  xor edx,edx
+  call 000000018064F8B0h
+  int 3
+  lea rcx,[185C82E30h]
+  call 0000000180651C00h
+  mov rcx,rax
+  xor edx,edx
+  call 000000018064F8B0h
+
+==== EFT.Skill::LevelChanged
+  15 Jump @b20
+  25 CallVoid Skill.UpdateRules, this @ rcx (EFT.Skill)
+  26 Move v35 @ rax_v3 (EFT.SkillManager), this.<SkillManager>k__BackingField (EFT.SkillManager)
+  53 CallVoid SkillAction`1<System.__Canon>.Complete, v35.AnySkillUp (EFT.SkillManager+SkillAction`1<EFT.Skill>), this @ rcx (EFT.Skill), 1f
+  54 Move v72 @ rcx_v5 (Il2CppClass<EFT.DateTimeExtensions>), typeof(EFT.DateTimeExtensions)
+  65 CheckNotEqual v83 @ TEMP_v2 (System.Boolean), [v72 @ rcx_v5 (Il2CppClass<EFT.DateTimeExtensions>)+E4], 0
+  66 ConditionalJump @b11, v83 @ TEMP_v2 (System.Boolean)
+  67 CallVoid RuntimeHelpers.RunClassConstructor, typeof(EFT.DateTimeExtensions)
+  69 Call DateTimeExtensions.get_UtcNow, v133 @ rax_v7 (System.DateTime)
+  70 Move v134 @ rcx_v7 (Diz.Binding.BindableEvent), this.SkillLevelChanged (Diz.Binding.BindableEvent)
+  71 Move this.LastCall (System.DateTime), v133 @ rax_v7 (System.DateTime)
+  79 CheckEqual v142 @ ZF_v6 (System.Boolean), this.SkillLevelChanged (Diz.Binding.BindableEvent), 0
+  82 ConditionalJump @b21, v142 @ ZF_v6 (System.Boolean)
+  83 Move v145 @ rcx_v13 (System.Action), v134._onChange (System.Action)
+  91 CheckEqual v153 @ ZF_v11 (System.Boolean), v134._onChange (System.Action), 0
+  94 ConditionalJump @b21, v153 @ ZF_v11 (System.Boolean)
+  99 Move v170 @ rcx_v9 (Diz.Binding.BindableEvent), this.OnLevelUp (Diz.Binding.BindableEvent)
+  107 CheckEqual v178 @ ZF_v8 (System.Boolean), this.OnLevelUp (Diz.Binding.BindableEvent), 0
+  110 ConditionalJump @b17, v178 @ ZF_v8 (System.Boolean)
+  98 IndirectCall v145.invoke_impl (System.IntPtr), v157 @ rax_v11, v145.method_code (System.IntPtr), v145.method (System.IntPtr), v18 @ r8, methodof(EFT.SkillManager+SkillAction`1<EFT.Skill>::Complete), v20 @ xmm0, v21 @ xmm1, 1f, v23 @ xmm3
+  111 Move v182 @ rcx_v11 (System.Action), v170._onChange (System.Action)
+  119 CheckEqual v106 @ ZF_v10 (System.Boolean), v170._onChange (System.Action), 0
+  122 ConditionalJump @b17, v106 @ ZF_v10 (System.Boolean)
+  133 Return
+  123 Move v90 @ rax_v9 (System.IntPtr), v182.invoke_impl (System.IntPtr)
+  124 Move v86 @ rdx_v4 (System.IntPtr), v182.method (System.IntPtr)
+  125 Move v93 @ rcx_v12 (System.IntPtr), v182.method_code (System.IntPtr)
+  129 IndirectJump v90 @ rax_v9 (System.IntPtr), v90 @ rax_v9 (System.IntPtr), v93 @ rcx_v12 (System.IntPtr), v86 @ rdx_v4 (System.IntPtr), v18 @ r8, methodof(EFT.SkillManager+SkillAction`1<EFT.Skill>::Complete), v20 @ xmm0, v21 @ xmm1, 1f, v23 @ xmm3
+  --- native ---
+  push rbx
+  sub rsp,20h
+  cmp byte ptr [1875E2CD8h],0
+  mov rbx,rcx
+  jne short 000000018092829Bh
+  lea rcx,[187302168h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  lea rcx,[1872CDFB0h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD8h],1
+  xor edx,edx
+  mov rcx,rbx
+  call 0000000180928380h
+  mov rax,[rbx+68h]
+  test rax,rax
+  je near ptr 0000000180928345h
+  mov rcx,[rax+6E8h]
+  test rcx,rcx
+  je near ptr 0000000180928345h
+  mov r9,[1872CDFB0h]
+  mov rdx,rbx
+  movss xmm2,dword ptr [186A1F308h]
+  call 000000018390CEC0h
+  mov rcx,[187302168h]
+  cmp dword ptr [rcx+0E4h],0
+  jne short 00000001809282EEh
+  call 00000001805E48E0h
+  xor ecx,ecx
+  call 00000001824D84D0h
+  mov rcx,[rbx+18h]
+  mov [rbx+30h],rax
+  test rcx,rcx
+  je short 0000000180928319h
+  mov rcx,[rcx+10h]
+  test rcx,rcx
+  je short 0000000180928319h
+  mov rax,[rcx+18h]
+  mov rdx,[rcx+28h]
+  mov rcx,[rcx+40h]
+  call rax
+  mov rcx,[rbx+60h]
+  test rcx,rcx
+  je short 000000018092833Fh
+  mov rcx,[rcx+10h]
+  test rcx,rcx
+  je short 000000018092833Fh
+  mov rax,[rcx+18h]
+  mov rdx,[rcx+28h]
+  mov rcx,[rcx+40h]
+  add rsp,20h
+  pop rbx
+  jmp rax
+  add rsp,20h
+  pop rbx
+  ret
+  call 00000001805D3CB0h
+
+==== EFT.Skill::RefreshPerkDependentState
+  6 Call BaseSkill.ClampCurrent, v6 @ xmm0_v1 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  8 Move this.<Current>k__BackingField (System.Single), v6 @ xmm0_v1 (System.Single)
+  13 Invalid "Jump target not found in method: 0x180928380"
+  14 Return
+  --- native ---
+  push rbx
+  sub rsp,20h
+  movss xmm1,dword ptr [rcx+28h]
+  xor r8d,r8d
+  mov rbx,rcx
+  call 00000001809131D0h
+  xor edx,edx
+  movss dword ptr [rbx+28h],xmm0
+  mov rcx,rbx
+  add rsp,20h
+  pop rbx
+  jmp near ptr 0000000180928380h
+
+==== EFT.Skill::UpdateRules
+  21 Jump @b30
+  28 Call BaseSkill.get_SummaryLevel, v40 @ rax_v2 (System.Int32), this @ rcx (EFT.Skill)
+  29 Move v41 @ rcx_v3 (Il2CppClass<System.Math>), typeof(System.Math)
+  41 CheckNotEqual v53 @ TEMP_v2 (System.Boolean), [v41 @ rcx_v3 (Il2CppClass<System.Math>)+E4], 0
+  42 ConditionalJump @b7, v53 @ TEMP_v2 (System.Boolean)
+  43 CallVoid RuntimeHelpers.RunClassConstructor, typeof(System.Math)
+  44 Move v56 @ rbp_v1 (Buff[]), this.Buffs (Buff[])
+  59 CheckGreater v72 @ TEMP_v4 (System.Boolean), v40 @ rax_v2 (System.Int32), 50
+  -1 Move v74 @ r15_v2 (System.Int32), 50
+  60 ConditionalJump @b9, v72 @ TEMP_v4 (System.Boolean)
+  -1 Move v74 @ r15_v2 (System.Int32), v40 @ rax_v2 (System.Int32)
+  77 Add v103 @ rdi_v4, this.Buffs (Buff[]), 32
+  -1 Nop
+  -1 Move v106 @ rbx_v5, 0
+  -1 Move v110 @ rax_v9, 0
+  88 CheckGreaterOrEqual v200 @ TEMP_v8 (System.Boolean), v110 @ rax_v9, v56.Length
+  89 ConditionalJump @b14, v200 @ TEMP_v8 (System.Boolean)
+  139 Call Skill.get_Buff, v215 @ rax_v11 (System.Int32), this @ rcx (EFT.Skill)
+  155 CheckGreater v231 @ TEMP_v10 (System.Boolean), v215 @ rax_v11 (System.Int32), 0
+  -1 Move v265 @ rdi_v6, 60
+  156 ConditionalJump @b34, v231 @ TEMP_v10 (System.Boolean)
+  102 Move v114 @ rcx_v24, [v103 @ rdi_v4]
+  -1 Move v265 @ rdi_v6, 51
+  161 Call BaseSkill.ClampCurrent, v92 @ xmm0_v3 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  167 Call BaseSkill.GetLevelForValue, v273 @ rax_v13 (System.Int32), this @ rcx (EFT.Skill), v92 @ xmm0_v3 (System.Single)
+  168 Move v274 @ rdx_v7 (Il2CppClass<EFT.Skill>), [this @ rcx (EFT.Skill)]
+  172 Nop
+  173 Call Skill.get_Buff, v276 @ rax_v14 (System.Int32), this @ rcx (EFT.Skill)
+  174 Add v115 @ rcx_v13, v276 @ rax_v14 (System.Int32), v273 @ rax_v13 (System.Int32)
+  185 CheckGreaterOrEqual v288 @ TEMP_v11 (System.Boolean), v265 @ rdi_v6, v115 @ rcx_v13
+  186 ConditionalJump @b35, v288 @ TEMP_v11 (System.Boolean)
+  114 Move v268 @ rcx_v25, [v114 @ rcx_v24+20]
+  122 CheckEqual v175 @ ZF_v22 (System.Boolean), [v114 @ rcx_v24+20], 0
+  125 ConditionalJump @b33, v175 @ ZF_v22 (System.Boolean)
+  -1 Move v115 @ rcx_v13, v265 @ rdi_v6
+  201 CheckLessOrEqual v119 @ TEMP_v14 (System.Boolean), v115 @ rcx_v13, 50
+  202 ConditionalJump @b37, v119 @ TEMP_v14 (System.Boolean)
+  130 IndirectCall [v268 @ rcx_v25+18], v339 @ rax_v29, [v268 @ rcx_v25+40], v74 @ r15_v2 (System.Int32), [v268 @ rcx_v25+28], v27 @ r9, v28 @ xmm0, v29 @ xmm1, v30 @ xmm2, v31 @ xmm3
+  131 Add v106 @ rbx_v5, v106 @ rbx_v5, 1
+  132 Add v103 @ rdi_v4, v103 @ rdi_v4, 8
+  -1 Move v110 @ rax_v9, v106 @ rbx_v5
+  134 Jump @b38
+  203 Move v104 @ rdi_v9 (Buff[]), this.Buffs (Buff[])
+  313 Return
+  216 Add v108 @ rbx_v10, this.Buffs (Buff[]), 32
+  -1 Move v90 @ rsi_v6, 0
+  -1 Move v112 @ rax_v17, 0
+  228 CheckGreaterOrEqual v413 @ TEMP_v17 (System.Boolean), v112 @ rax_v17, v104.Length
+  229 ConditionalJump @b24, v413 @ TEMP_v17 (System.Boolean)
+  277 Call BaseSkill.ClampCurrent, v355 @ xmm0_v5 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  283 Call BaseSkill.GetLevelForValue, v362 @ rax_v19 (System.Int32), this @ rcx (EFT.Skill), v355 @ xmm0_v5 (System.Single)
+  296 CheckLessOrEqual v365 @ TEMP_v20 (System.Boolean), v362 @ rax_v19 (System.Int32), 50
+  297 ConditionalJump @b37, v365 @ TEMP_v20 (System.Boolean)
+  242 Move v116 @ rcx_v19, [v108 @ rbx_v10]
+  302 Call BaseSkill.Unsubscribe, v361 @ rax_v21, this @ rcx (EFT.Skill)
+  254 Move v421 @ rcx_v20, [v116 @ rcx_v19+28]
+  262 CheckEqual v388 @ ZF_v19 (System.Boolean), [v116 @ rcx_v19+28], 0
+  265 ConditionalJump @b36, v388 @ ZF_v19 (System.Boolean)
+  269 IndirectCall [v421 @ rcx_v20+18], v427 @ rax_v25, [v421 @ rcx_v20+40], [v421 @ rcx_v20+28], [v274 @ rdx_v7 (Il2CppClass<EFT.Skill>)+178], v27 @ r9, v92 @ xmm0_v3 (System.Single), v92 @ xmm0_v3 (System.Single), v30 @ xmm2, v31 @ xmm3
+  270 Add v90 @ rsi_v6, v90 @ rsi_v6, 1
+  271 Add v108 @ rbx_v10, v108 @ rbx_v10, 8
+  -1 Move v112 @ rax_v17, v90 @ rsi_v6
+  273 Jump @b39
+  --- native ---
+  mov [rsp+10h],rbx
+  mov [rsp+18h],rbp
+  push rsi
+  push r14
+  push r15
+  sub rsp,20h
+  cmp byte ptr [1875E2CD9h],0
+  mov r14,rcx
+  jne short 00000001809283B7h
+  lea rcx,[1872F6F28h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CD9h],1
+  xor edx,edx
+  mov rcx,r14
+  call 0000000180912DF0h
+  mov rcx,[1872F6F28h]
+  mov ebx,eax
+  cmp dword ptr [rcx+0E4h],0
+  jne short 00000001809283D8h
+  call 00000001805E48E0h
+  mov rbp,[r14+48h]
+  mov r15d,32h
+  cmp ebx,r15d
+  mov [rsp+40h],rdi
+  cmovle r15d,ebx
+  xor esi,esi
+  mov ebx,esi
+  mov eax,esi
+  test rbp,rbp
+  je near ptr 0000000180928565h
+  lea rdi,[rbp+20h]
+  cmp eax,[rbp+18h]
+  jge short 000000018092843Fh
+  cmp ebx,[rbp+18h]
+  jae near ptr 000000018092856Bh
+  mov rcx,[rdi]
+  test rcx,rcx
+  je near ptr 0000000180928565h
+  mov rcx,[rcx+20h]
+  test rcx,rcx
+  je short 0000000180928435h
+  mov rax,[rcx+18h]
+  mov edx,r15d
+  mov r8,[rcx+28h]
+  mov rcx,[rcx+40h]
+  call rax
+  inc ebx
+  add rdi,8
+  mov eax,ebx
+  jmp short 0000000180928401h
+  mov rdx,[r14]
+  mov rax,[rdx+178h]
+  mov rcx,r14
+  mov rdx,[rdx+180h]
+  call rax
+  movss xmm1,dword ptr [r14+28h]
+  test eax,eax
+  mov ecx,33h
+  mov edi,3Ch
+  cmovle edi,ecx
+  xor r8d,r8d
+  mov rcx,r14
+  call 00000001809131D0h
+  mov r8,[r14]
+  movaps xmm1,xmm0
+  mov rcx,r14
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  mov rdx,[r14]
+  mov rcx,r14
+  mov ebx,eax
+  mov r8,[rdx+178h]
+  mov rdx,[rdx+180h]
+  call r8
+  lea ecx,[rax+rbx]
+  cmp edi,ecx
+  cmovl ecx,edi
+  cmp ecx,32h
+  jle near ptr 000000018092854Ch
+  mov rdi,[r14+48h]
+  mov eax,esi
+  test rdi,rdi
+  je near ptr 0000000180928565h
+  lea rbx,[rdi+20h]
+  nop dword ptr [rax+rax]
+  cmp eax,[rdi+18h]
+  jge short 0000000180928507h
+  cmp esi,[rdi+18h]
+  jae near ptr 000000018092856Bh
+  mov rcx,[rbx]
+  test rcx,rcx
+  je short 0000000180928565h
+  mov rcx,[rcx+28h]
+  test rcx,rcx
+  je short 00000001809284FDh
+  mov rax,[rcx+18h]
+  mov rdx,[rcx+28h]
+  mov rcx,[rcx+40h]
+  call rax
+  inc esi
+  add rbx,8
+  mov eax,esi
+  jmp short 00000001809284D0h
+  movss xmm1,dword ptr [r14+28h]
+  xor r8d,r8d
+  mov rcx,r14
+  call 00000001809131D0h
+  mov r8,[r14]
+  movaps xmm1,xmm0
+  mov rcx,r14
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  cmp eax,32h
+  jle short 000000018092854Ch
+  mov rdx,[r14]
+  mov rcx,r14
+  mov rax,[rdx+228h]
+  mov rdx,[rdx+230h]
+  call rax
+  mov rdi,[rsp+40h]
+  mov rbx,[rsp+48h]
+  mov rbp,[rsp+50h]
+  add rsp,20h
+  pop r15
+  pop r14
+  pop rsi
+  ret
+  call 00000001805D3CB0h
+  int 3
+  call 00000001805D3CC0h
+
+==== EFT.Skill::CalculateRealEarnedExpForLobby
+  17 Jump @b24
+  24 Call Skill.get_ProgressEarned, v36 @ xmm0_v1 (System.Single), this @ rcx (EFT.Skill)
+  31 NotImplemented "cvttss2si ecx,xmm1"
+  34 NotImplemented "cvttss2si eax,xmm1"
+  42 CheckEqual v52 @ ZF_v2 (System.Boolean), v31 @ rax_v1, this @ rcx (EFT.Skill)
+  45 ConditionalJump @b20, v52 @ ZF_v2 (System.Boolean)
+  48 Subtract v59 @ xmm0_v7 (System.Single), this.<Current>k__BackingField (System.Single), v36 @ xmm0_v1 (System.Single)
+  50 Call 1806B58A4, v61 @ rax_v6, this @ rcx (EFT.Skill), 0, v22 @ r8, v23 @ r9, v59 @ xmm0_v7 (System.Single), 100f, v26 @ xmm2, v27 @ xmm3
+  53 Subtract v68 @ xmm7_v2 (System.Single), 100f, v59 @ xmm0_v7 (System.Single)
+  55 Subtract v70 @ xmm0_v9 (System.Single), v36 @ xmm0_v1 (System.Single), v68 @ xmm7_v2 (System.Single)
+  56 Call 1806B58A4, v71 @ rax_v7, this @ rcx (EFT.Skill), 0, v22 @ r8, v23 @ r9, v70 @ xmm0_v9 (System.Single), 100f, v26 @ xmm2, v27 @ xmm3
+  222 Call BaseSkill.ClampCurrent, v65 @ xmm0_v3 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  228 Call BaseSkill.GetLevelForValue, v77 @ rax_v3 (System.Int32), this @ rcx (EFT.Skill), v65 @ xmm0_v3 (System.Single)
+  239 CheckGreaterOrEqual v88 @ TEMP_v2 (System.Boolean), v77 @ rax_v3 (System.Int32), 9
+  240 ConditionalJump @b23, v88 @ TEMP_v2 (System.Boolean)
+  57 Move v89 @ rcx_v5 (Il2CppClass<System.Math>), typeof(System.Math)
+  58 Subtract v90 @ xmm6_v5 (System.Single), v36 @ xmm0_v1 (System.Single), v68 @ xmm7_v2 (System.Single)
+  70 Divide v102 @ xmm6_v6 (System.Single), v90 @ xmm6_v5 (System.Single), 100f
+  71 NotImplemented "cvtss2sd xmm6,xmm6"
+  72 CheckNotEqual v103 @ TEMP_v5 (System.Boolean), [v89 @ rcx_v5 (Il2CppClass<System.Math>)+E4], 0
+  73 ConditionalJump @b10, v103 @ TEMP_v5 (System.Boolean)
+  241 Add v104 @ rax_v5, v77 @ rax_v3 (System.Int32), 1
+  242 Multiply v105 @ TEMP_v4, v104 @ rax_v5, 4
+  243 Add v106 @ r8_v6, v104 @ rax_v5, v105 @ TEMP_v4
+  244 Add v113 @ r8_v4, v106 @ r8_v6, v106 @ r8_v6
+  245 Jump @b29
+  -1 Move v113 @ r8_v4, 100
+  74 CallVoid RuntimeHelpers.RunClassConstructor, typeof(System.Math)
+  76 Call Math.Floor, v112 @ xmm0_v11 (System.Double), v102 @ xmm6_v6 (System.Single)
+  81 NotImplemented "cvtsd2ss xmm6,xmm0"
+  82 Call BaseSkill.ClampCurrent, v128 @ xmm0_v12 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  247 Divide v116 @ xmm6_v2 (System.Single), v36 @ xmm0_v1 (System.Single), 100f
+  251 Multiply v120 @ xmm6_v3 (System.Single), v116 @ xmm6_v2 (System.Single), v113 @ r8_v4
+  257 Return v120 @ xmm6_v3 (System.Single)
+  88 Call BaseSkill.GetLevelForValue, v186 @ rax_v10 (System.Int32), this @ rcx (EFT.Skill), v128 @ xmm0_v12 (System.Single)
+  105 CheckLessOrEqual v203 @ TEMP_v8 (System.Boolean), v70 @ xmm0_v9 (System.Single), 0
+  -1 Move v132 @ xmm2_v3 (System.Single), 0
+  -1 Move v134 @ rdx_v4 (System.Int32), v186 @ rax_v10 (System.Int32)
+  106 ConditionalJump @b25, v203 @ TEMP_v8 (System.Boolean)
+  117 CheckGreaterOrEqual v214 @ TEMP_v22 (System.Boolean), v186 @ rax_v10 (System.Int32), 9
+  118 ConditionalJump @b15, v214 @ TEMP_v22 (System.Boolean)
+  146 CheckLessOrEqual v250 @ TEMP_v12 (System.Boolean), 0, 0
+  147 ConditionalJump @b18, v250 @ TEMP_v12 (System.Boolean)
+  119 Add v251 @ rcx_v15, v186 @ rax_v10 (System.Int32), 1
+  120 Multiply v252 @ TEMP_v24, v251 @ rcx_v15, 4
+  121 Add v253 @ rax_v22, v251 @ rcx_v15, v252 @ TEMP_v24
+  122 Add v222 @ rax_v20, v253 @ rax_v22, v253 @ rax_v22
+  123 Jump @b26
+  -1 Move v222 @ rax_v20, 100
+  148 Add v256 @ rax_v15, v134 @ rdx_v4 (System.Int32), 1
+  149 Multiply v257 @ TEMP_v17, v256 @ rax_v15, 4
+  150 Add v258 @ rcx_v10, v256 @ rax_v15, v257 @ TEMP_v17
+  151 Add v300 @ rcx_v12, v258 @ rcx_v10, v258 @ rcx_v10
+  -1 Move v295 @ r9_v3, 0
+  -1 Move v297 @ rdx_v5 (System.Int32), v134 @ rdx_v4 (System.Int32)
+  200 CheckGreaterOrEqual v290 @ TEMP_v14 (System.Boolean), v134 @ rdx_v4 (System.Int32), 9
+  -1 Move v136 @ r8_v12, 100
+  201 ConditionalJump @b28, v290 @ TEMP_v14 (System.Boolean)
+  127 Divide v293 @ xmm2_v7 (System.Single), v70 @ xmm0_v9 (System.Single), 100f
+  128 Subtract v134 @ rdx_v4 (System.Int32), v186 @ rax_v10 (System.Int32), 1
+  130 Multiply v132 @ xmm2_v3 (System.Single), v293 @ xmm2_v7 (System.Single), v222 @ rax_v20
+  164 CheckGreaterOrEqual v323 @ TEMP_v19 (System.Boolean), v297 @ rdx_v5 (System.Int32), 9
+  -1 Move v266 @ rax_v18, 100
+  165 ConditionalJump @b27, v323 @ TEMP_v19 (System.Boolean)
+  202 Add v324 @ rax_v14, v134 @ rdx_v4 (System.Int32), 1
+  203 Multiply v325 @ TEMP_v16, v324 @ rax_v14, 4
+  204 Add v326 @ r8_v13, v324 @ rax_v14, v325 @ TEMP_v16
+  205 Add v136 @ r8_v12, v326 @ r8_v13, v326 @ r8_v13
+  206 Divide v328 @ xmm7_v3 (System.Single), v68 @ xmm7_v2 (System.Single), 100f
+  209 Multiply v330 @ xmm7_v4 (System.Single), v328 @ xmm7_v3 (System.Single), v136 @ r8_v12
+  210 Add v331 @ xmm7_v5 (System.Single), v330 @ xmm7_v4 (System.Single), v132 @ xmm2_v3 (System.Single)
+  218 Return v331 @ xmm7_v5 (System.Single)
+  -1 Move v266 @ rax_v18, v300 @ rcx_v12
+  168 Add v295 @ r9_v3, v295 @ r9_v3, 1
+  169 Subtract v134 @ rdx_v4 (System.Int32), v297 @ rdx_v5 (System.Int32), 1
+  170 Subtract v300 @ rcx_v12, v300 @ rcx_v12, 10
+  173 Add v132 @ xmm2_v3 (System.Single), v132 @ xmm2_v3 (System.Single), v266 @ rax_v18
+  188 CheckGreater v269 @ TEMP_v21 (System.Boolean), 0, v295 @ r9_v3
+  -1 Move v297 @ rdx_v5 (System.Int32), v134 @ rdx_v4 (System.Int32)
+  189 ConditionalJump @b30, v269 @ TEMP_v21 (System.Boolean)
+  --- native ---
+  push rbx
+  sub rsp,60h
+  cmp byte ptr [1875E2CDAh],0
+  mov rbx,rcx
+  movaps [rsp+50h],xmm6
+  movaps [rsp+30h],xmm8
+  jne short 00000001809285B5h
+  lea rcx,[1872F6F28h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CDAh],1
+  xor edx,edx
+  mov rcx,rbx
+  call 0000000180927AA0h
+  movss xmm8,dword ptr [186A1FB68h]
+  movaps xmm6,xmm0
+  movss xmm0,dword ptr [rbx+28h]
+  movaps xmm1,xmm0
+  subss xmm1,xmm6
+  divss xmm1,xmm8
+  cvttss2si ecx,xmm1
+  movaps xmm1,xmm0
+  divss xmm1,xmm8
+  cvttss2si eax,xmm1
+  cmp eax,ecx
+  je near ptr 0000000180928746h
+  movaps [rsp+40h],xmm7
+  movaps [rsp+20h],xmm9
+  subss xmm0,xmm6
+  movaps xmm1,xmm8
+  call 00000001806B58A4h
+  movaps xmm7,xmm8
+  movaps xmm1,xmm8
+  subss xmm7,xmm0
+  movaps xmm0,xmm6
+  subss xmm0,xmm7
+  call 00000001806B58A4h
+  mov rcx,[1872F6F28h]
+  subss xmm6,xmm7
+  movaps xmm9,xmm0
+  cmp dword ptr [rcx+0E4h],0
+  divss xmm6,xmm8
+  cvtss2sd xmm6,xmm6
+  jne short 000000018092864Ah
+  call 00000001805E48E0h
+  movaps xmm0,xmm6
+  call 00000001806B5498h
+  movss xmm1,dword ptr [rbx+28h]
+  xorps xmm6,xmm6
+  xor r8d,r8d
+  mov rcx,rbx
+  cvtsd2ss xmm6,xmm0
+  call 00000001809131D0h
+  mov r8,[rbx]
+  mov rcx,rbx
+  movaps xmm1,xmm0
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  xorps xmm1,xmm1
+  mov edx,eax
+  comiss xmm9,xmm1
+  mov r8d,64h
+  xorps xmm2,xmm2
+  jbe short 00000001809286C2h
+  cmp eax,9
+  jge short 00000001809286A5h
+  lea ecx,[rax+1]
+  lea eax,[rcx+rcx*4]
+  add eax,eax
+  jmp short 00000001809286A8h
+  mov eax,r8d
+  movaps xmm2,xmm9
+  movd xmm0,eax
+  divss xmm2,xmm8
+  dec edx
+  cvtdq2ps xmm0,xmm0
+  mulss xmm2,xmm0
+  addss xmm2,xmm1
+  movaps xmm9,[rsp+20h]
+  xor r9d,r9d
+  comiss xmm6,xmm1
+  jbe short 0000000180928709h
+  lea eax,[rdx+1]
+  lea ecx,[rax+rax*4]
+  add ecx,ecx
+  nop dword ptr [rax+rax]
+  cmp edx,9
+  mov eax,r8d
+  cmovl eax,ecx
+  inc r9d
+  dec edx
+  sub ecx,0Ah
+  movd xmm0,eax
+  cvtdq2ps xmm0,xmm0
+  addss xmm2,xmm0
+  movd xmm0,r9d
+  cvtdq2ps xmm0,xmm0
+  comiss xmm6,xmm0
+  ja short 00000001809286E0h
+  cmp edx,9
+  jge short 0000000180928718h
+  lea eax,[rdx+1]
+  lea r8d,[rax+rax*4]
+  add r8d,r8d
+  divss xmm7,xmm8
+  movd xmm1,r8d
+  cvtdq2ps xmm1,xmm1
+  mulss xmm7,xmm1
+  addss xmm7,xmm2
+  movaps xmm0,xmm7
+  movaps xmm7,[rsp+40h]
+  movaps xmm6,[rsp+50h]
+  movaps xmm8,[rsp+30h]
+  add rsp,60h
+  pop rbx
+  ret
+  xor r8d,r8d
+  movaps xmm1,xmm0
+  mov rcx,rbx
+  call 00000001809131D0h
+  mov r8,[rbx]
+  movaps xmm1,xmm0
+  mov rcx,rbx
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  cmp eax,9
+  jge short 000000018092877Dh
+  inc eax
+  lea r8d,[rax+rax*4]
+  add r8d,r8d
+  jmp short 0000000180928783h
+  mov r8d,64h
+  divss xmm6,xmm8
+  movaps xmm8,[rsp+30h]
+  movd xmm0,r8d
+  cvtdq2ps xmm0,xmm0
+  mulss xmm6,xmm0
+  movaps xmm0,xmm6
+  movaps xmm6,[rsp+50h]
+  add rsp,60h
+  pop rbx
+  ret
+
+==== EFT.Skill::OnTrigger
+  19 Jump @b30
+  24 Move v36 @ rax_v2 (EFT.SkillManager), this.<SkillManager>k__BackingField (EFT.SkillManager)
+  43 CheckEqual v54 @ ZF_v4 (System.Boolean), v36.<Perks>k__BackingField (EFT.PerkManager), 0
+  46 ConditionalJump @b10, v54 @ ZF_v4 (System.Boolean)
+  54 Call BaseSkill.ClampCurrent, v172 @ xmm0_v10 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  60 Call BaseSkill.GetLevelForValue, v206 @ rax_v20 (System.Int32), this @ rcx (EFT.Skill), v172 @ xmm0_v10 (System.Single)
+  65 Call PerkManager.IsSkillProgressionBlocked, v179 @ rax_v21 (System.Boolean), v36.<Perks>k__BackingField (EFT.PerkManager), this.Id (EFT.ESkillId), v206 @ rax_v20 (System.Int32)
+  101 CheckNotEqual v99 @ TEMP_v5 (System.Boolean), skillAction.SimpleCalculation (System.Boolean), 0
+  102 ConditionalJump @b32, v99 @ TEMP_v5 (System.Boolean)
+  79 ConditionalJump @b31, v179 @ rax_v21 (System.Boolean)
+  106 Call Skill.UseEffectiveness, v274 @ xmm0_v9 (System.Single), this @ rcx (EFT.Skill), val @ xmm2 (System.Single)
+  108 Move v90 @ rax_v7 (EFT.SkillManager), this.<SkillManager>k__BackingField (EFT.SkillManager)
+  253 Return
+  134 NotImplemented "cvtss2sd xmm2,xmm6"
+  136 Call BonusController.Calculate, v68 @ xmm0_v5 (System.Double), v90.<BonusController>k__BackingField (EFT.BonusController), this @ rcx (EFT.Skill), 0d
+  139 NotImplemented "cvtsd2ss xmm6,xmm0"
+  150 CheckGreaterOrEqual v100 @ TEMP_v6 (System.Boolean), 0, 0
+  151 ConditionalJump @b31, v100 @ TEMP_v6 (System.Boolean)
+  152 Move v91 @ rax_v8 (EFT.SkillManager), this.<SkillManager>k__BackingField (EFT.SkillManager)
+  179 CallVoid SkillAction`1<System.__Canon>.Complete, v91.SkillProgress (EFT.SkillManager+SkillAction`1<EFT.Skill>), this @ rcx (EFT.Skill), 0f
+  183 Call BaseSkill.ClampCurrent, v312 @ xmm0_v6 (System.Single), this @ rcx (EFT.Skill), this.<Current>k__BackingField (System.Single)
+  189 Call BaseSkill.GetLevelForValue, v318 @ rax_v11 (System.Int32), this @ rcx (EFT.Skill), v312 @ xmm0_v6 (System.Single)
+  200 CheckGreaterOrEqual v329 @ TEMP_v7 (System.Boolean), v318 @ rax_v11 (System.Int32), 9
+  -1 Move v337 @ xmm6_v7 (System.Single), 0
+  201 ConditionalJump @b33, v329 @ TEMP_v7 (System.Boolean)
+  205 Call Skill.CalculateExpOnFirstLevels, v333 @ xmm0_v8 (System.Single), this @ rcx (EFT.Skill), 0f
+  -1 Move v337 @ xmm6_v7 (System.Single), v333 @ xmm0_v8 (System.Single)
+  218 Jump @b34
+  225 Add v287 @ xmm6_v8 (System.Single), v337 @ xmm6_v7 (System.Single), this.<Current>k__BackingField (System.Single)
+  230 Call BaseSkill.SetCurrent, v358 @ rax_v14, this @ rcx (EFT.Skill), v287 @ xmm6_v8 (System.Single), 1
+  231 Move v359 @ rcx_v13 (Il2CppClass<EFT.DateTimeExtensions>), typeof(EFT.DateTimeExtensions)
+  242 CheckNotEqual v285 @ TEMP_v9 (System.Boolean), [v359 @ rcx_v13 (Il2CppClass<EFT.DateTimeExtensions>)+E4], 0
+  243 ConditionalJump @b26, v285 @ TEMP_v9 (System.Boolean)
+  244 CallVoid RuntimeHelpers.RunClassConstructor, typeof(EFT.DateTimeExtensions)
+  246 Call DateTimeExtensions.get_UtcNow, v283 @ rax_v16 (System.DateTime)
+  247 Move this.LastCall (System.DateTime), v283 @ rax_v16 (System.DateTime)
+  --- native ---
+  mov [rsp+18h],rbp
+  push rsi
+  sub rsp,30h
+  cmp byte ptr [1875E2CDBh],0
+  mov rbp,rdx
+  movaps [rsp+20h],xmm6
+  mov rsi,rcx
+  movaps xmm6,xmm2
+  jne short 00000001809287E9h
+  lea rcx,[1872CDFB0h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2CDBh],1
+  mov rax,[rsi+68h]
+  test rax,rax
+  je near ptr 00000001809289A3h
+  cmp qword ptr [rax+778h],0
+  je short 0000000180928861h
+  movss xmm1,dword ptr [rsi+28h]
+  xor r8d,r8d
+  mov [rsp+40h],rbx
+  mov rcx,rsi
+  movzx ebx,byte ptr [rsi+10h]
+  mov [rsp+48h],rdi
+  mov rdi,[rax+778h]
+  call 00000001809131D0h
+  mov r8,[rsi]
+  movaps xmm1,xmm0
+  mov rcx,rsi
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  xor r9d,r9d
+  mov r8d,eax
+  movzx edx,bl
+  mov rcx,rdi
+  call 0000000180867B40h
+  mov rdi,[rsp+48h]
+  mov rbx,[rsp+40h]
+  test al,al
+  jne near ptr 0000000180928993h
+  test rbp,rbp
+  je near ptr 00000001809289A3h
+  cmp byte ptr [rbp+1Ch],0
+  jne short 0000000180928881h
+  xor r8d,r8d
+  movaps xmm1,xmm6
+  mov rcx,rsi
+  call 0000000180928040h
+  movaps xmm6,xmm0
+  mov rax,[rsi+68h]
+  test rax,rax
+  je near ptr 00000001809289A3h
+  mov rcx,[rax+770h]
+  test rcx,rcx
+  je near ptr 00000001809289A3h
+  xorps xmm2,xmm2
+  xor r9d,r9d
+  cvtss2sd xmm2,xmm6
+  mov rdx,rsi
+  call 000000018253E160h
+  xorps xmm6,xmm6
+  xorps xmm1,xmm1
+  cvtsd2ss xmm6,xmm0
+  comiss xmm1,xmm6
+  jae near ptr 0000000180928993h
+  mov rax,[rsi+68h]
+  test rax,rax
+  je near ptr 00000001809289A3h
+  mov rcx,[rax+6F0h]
+  test rcx,rcx
+  je near ptr 00000001809289A3h
+  mov r9,[1872CDFB0h]
+  movaps xmm2,xmm6
+  mov rdx,rsi
+  call 000000018390CEC0h
+  movss xmm1,dword ptr [rsi+28h]
+  xor r8d,r8d
+  mov rcx,rsi
+  call 00000001809131D0h
+  mov r8,[rsi]
+  movaps xmm1,xmm0
+  mov rcx,rsi
+  mov rax,[r8+198h]
+  mov r8,[r8+1A0h]
+  call rax
+  cmp eax,9
+  jge short 0000000180928931h
+  xor r8d,r8d
+  movaps xmm1,xmm6
+  mov rcx,rsi
+  call 0000000180927F00h
+  movaps xmm6,xmm0
+  cmp byte ptr [1875E2C94h],0
+  jne short 0000000180928952h
+  lea rcx,[187302168h]
+  call 00000001805FC090h
+  lock or dword ptr [rsp],0
+  mov byte ptr [1875E2C94h],1
+  mov r9,[rsi]
+  mov r8b,1
+  addss xmm6,dword ptr [rsi+28h]
+  mov rcx,rsi
+  mov rax,[r9+1F8h]
+  mov r9,[r9+200h]
+  movaps xmm1,xmm6
+  call rax
+  mov rcx,[187302168h]
+  cmp dword ptr [rcx+0E4h],0
+  jne short 0000000180928988h
+  call 00000001805E48E0h
+  xor ecx,ecx
+  call 00000001824D84D0h
+  mov [rsi+30h],rax
+  mov rbp,[rsp+50h]
+  movaps xmm6,[rsp+20h]
+  add rsp,30h
+  pop rsi
+  ret
+  call 00000001805D3CB0h
+
+==== EFT.Skill::get_Buff
+  1 Return this._buff (System.Int32)
+  --- native ---
+  mov eax,[rcx+38h]
+  ret
+
+==== EFT.Skill::set_Buff
+  3 Move this._buff (System.Int32), value @ rdx (System.Int32)
+  6 CallVoid Skill.UpdateRules, this @ rcx (EFT.Skill)
+  7 Move v6 @ rcx_v1 (Diz.Binding.BindableEvent), this.OnLevelUp (Diz.Binding.BindableEvent)
+  15 CheckEqual v14 @ ZF_v1 (System.Boolean), this.OnLevelUp (Diz.Binding.BindableEvent), 0
+  18 ConditionalJump @b6, v14 @ ZF_v1 (System.Boolean)
+  19 Move v17 @ rcx_v3 (System.Action), v6._onChange (System.Action)
+  27 CheckEqual v25 @ ZF_v3 (System.Boolean), v6._onChange (System.Action), 0
+  30 ConditionalJump @b6, v25 @ ZF_v3 (System.Boolean)
+  41 Return
+  31 Move v40 @ rax_v2 (System.IntPtr), v17.invoke_impl (System.IntPtr)
+  32 Move v41 @ rdx_v2 (System.IntPtr), v17.method (System.IntPtr)
+  33 Move v42 @ rcx_v4 (System.IntPtr), v17.method_code (System.IntPtr)
+  37 IndirectJump v40 @ rax_v2 (System.IntPtr), v40 @ rax_v2 (System.IntPtr), v42 @ rcx_v4 (System.IntPtr), v41 @ rdx_v2 (System.IntPtr), methodInfo @ r8 (Il2CppMethodInfo), v45 @ r9, v46 @ xmm0, v47 @ xmm1, v48 @ xmm2, v49 @ xmm3
+  --- native ---
+  push rbx
+  sub rsp,20h
+  mov [rcx+38h],edx
+  mov rbx,rcx
+  xor edx,edx
+  call 0000000180928380h
+  mov rcx,[rbx+60h]
+  test rcx,rcx
+  je short 00000001809289E9h
+  mov rcx,[rcx+10h]
+  test rcx,rcx
+  je short 00000001809289E9h
+  mov rax,[rcx+18h]
+  mov rdx,[rcx+28h]
+  mov rcx,[rcx+40h]
+  add rsp,20h
+  pop rbx
+  jmp rax
+  add rsp,20h
+  pop rbx
+  ret
+
+==== EFT.Skill::SetLevel
+  1 Move v2 @ rdx_v1 (Il2CppClass<EFT.Skill>), [this @ rcx (EFT.Skill)]
+  3 Multiply v5 @ xmm0_v3 (System.Single), level @ rdx (System.Int32), 100f
+  4 Move this.<Current>k__BackingField (System.Single), v5 @ xmm0_v3 (System.Single)
+  5 Move v6 @ rax_v1, [v2 @ rdx_v1 (Il2CppClass<EFT.Skill>)+218]
+  6 Move v7 @ rdx_v2, [v2 @ rdx_v1 (Il2CppClass<EFT.Skill>)+220]
+  7 IndirectJump v6 @ rax_v1, v6 @ rax_v1, this @ rcx (EFT.Skill), v7 @ rdx_v2, methodInfo @ r8 (Il2CppMethodInfo), v9 @ r9, v5 @ xmm0_v3 (System.Single), v10 @ xmm1, v11 @ xmm2, v12 @ xmm3
+  --- native ---
+  movd xmm0,edx
+  mov rdx,[rcx]
+  cvtdq2ps xmm0,xmm0
+  mulss xmm0,dword ptr [186A1FB68h]
+  movss dword ptr [rcx+28h],xmm0
+  mov rax,[rdx+218h]
+  mov rdx,[rdx+220h]
+  jmp rax
